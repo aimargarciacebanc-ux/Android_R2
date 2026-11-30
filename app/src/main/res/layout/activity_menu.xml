@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_gris"
+    android:orientation="vertical">
+
+    <!-- Barra superior: muestra el nombre del usuario (se cambia desde MenuActivity.java) -->
+    <TextView
+        android:id="@+id/titulo"
+        style="@style/BarraSuperior"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="@string/app_name" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Todos los botones abren la pantalla "Coming soon" -->
+            <Button
+                android:id="@+id/clientes"
+                style="@style/BotonAzul"
+                android:tag="clientes"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:onClick="abrirComingSoon"
+                android:text="@string/menu_clientes" />
+
+            <Button
+                android:id="@+id/productos"
+                style="@style/BotonAzul"
+                android:tag="productos"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:onClick="abrirComingSoon"
+                android:text="@string/menu_productos" />
+
+            <Button
+                android:id="@+id/ventas"
+                style="@style/BotonAzul"
+                android:tag="ventas"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:onClick="abrirComingSoon"
+                android:text="@string/menu_ventas" />
+
+            <Button
+                android:id="@+id/albaranes"
+                style="@style/BotonAzul"
+                android:tag="albaranes"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:onClick="abrirComingSoon"
+                android:text="@string/menu_albaranes" />
+
+            <Button
+                android:id="@+id/facturas"
+                style="@style/BotonAzul"
+                android:tag="facturas"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:onClick="abrirComingSoon"
+                android:text="@string/menu_facturas" />
+
+            <Button
+                android:id="@+id/almacenes"
+                style="@style/BotonAzul"
+                android:tag="almacenes"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:onClick="abrirComingSoon"
+                android:text="@string/menu_almacenes" />
+
+            <!-- Abre la ventana "Acerca de" -->
+            <Button
+                style="@style/Widget.AppCompat.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:onClick="lanzarAcercaDe"
+                android:text="@string/acerca_de" />
+
+            <Button
+                style="@style/Widget.AppCompat.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="cerrarSesion"
+                android:text="@string/cerrar_sesion" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

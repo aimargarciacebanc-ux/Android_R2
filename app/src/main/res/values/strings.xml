@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name">DecaSport</string>
+
+    <!-- Login -->
+    <string name="montana">Montaña</string>
+    <string name="hint_usuario">Usuario</string>
+    <string name="hint_contrasena">Contraseña</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="crear_cuenta_proximamente">Crear cuenta: próximamente</string>
+    <string name="error_credenciales">Usuario o contraseña incorrectos</string>
+
+    <!-- Menú -->
+    <string name="hola">Hola,</string>
+    <string name="menu_clientes">Clientes</string>
+    <string name="menu_productos">Productos y stock</string>
+    <string name="menu_ventas">Ventas y pedidos</string>
+    <string name="menu_albaranes">Albaranes</string>
+    <string name="menu_facturas">Facturas</string>
+    <string name="menu_almacenes">Almacenes</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Coming soon -->
+    <string name="coming_soon">Coming soon</string>
+    <string name="volver">Volver</string>
+    <string name="proximamente_podras">Próximamente podrás:</string>
+    <string name="como_avisar">¿Cómo quieres que te avisemos cuando esté listo?</string>
+    <string name="te_avisaremos">Te avisaremos por:</string>
+
+    <!-- Desplegable (Spinner) de la pantalla Coming soon -->
+    <string-array name="formas_aviso">
+        <item>Correo electrónico</item>
+        <item>SMS</item>
+        <item>Notificación</item>
+    </string-array>
+
+    <!-- Listas (ListView) de cada sección de la pantalla Coming soon -->
+    <string-array name="lista_clientes">
+        <item>Ver la lista de clientes</item>
+        <item>Añadir clientes nuevos</item>
+        <item>Buscar un cliente</item>
+    </string-array>
+    <string-array name="lista_productos">
+        <item>Ver el catálogo de productos</item>
+        <item>Consultar el stock</item>
+        <item>Añadir productos nuevos</item>
+    </string-array>
+    <string-array name="lista_ventas">
+        <item>Registrar una venta</item>
+        <item>Ver los pedidos</item>
+        <item>Consultar el historial de ventas</item>
+    </string-array>
+    <string-array name="lista_albaranes">
+        <item>Crear albaranes</item>
+        <item>Ver los albaranes de entrega</item>
+        <item>Imprimir albaranes</item>
+    </string-array>
+    <string-array name="lista_facturas">
+        <item>Crear facturas</item>
+        <item>Ver las facturas emitidas</item>
+        <item>Enviar facturas por correo</item>
+    </string-array>
+    <string-array name="lista_almacenes">
+        <item>Ver los almacenes</item>
+        <item>Consultar el stock de cada almacén</item>
+        <item>Mover productos entre almacenes</item>
+    </string-array>
+
+    <!-- Acerca de -->
+    <string name="acerca_de">Acerca de</string>
+    <string name="contenido_acerca_de">DecaSport es una aplicación para gestionar una tienda de deportes. Ha sido desarrollada como ejercicio del curso de Android.</string>
+</resources>

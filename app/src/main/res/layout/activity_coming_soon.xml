@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/blanco"
+    android:orientation="vertical">
+
+    <!-- Barra superior: el texto se cambia desde ComingSoonActivity.java -->
+    <TextView
+        android:id="@+id/titulo"
+        style="@style/BarraSuperior"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="@string/app_name" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- La imagen ocupa el espacio que sobre (layout_weight) -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@string/coming_soon"
+            android:src="@drawable/coming_soon" />
+
+        <!-- Lista con lo que habrá en esta sección -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/proximamente_podras"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ListView
+            android:id="@+id/lista"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- Desplegable para elegir cómo avisar -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/como_avisar"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <TextView
+            android:id="@+id/aviso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/azul_barra" />
+
+        <Button
+            style="@style/BotonAzul"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:onClick="volver"
+            android:text="@string/volver" />
+
+    </LinearLayout>
+
+</LinearLayout>

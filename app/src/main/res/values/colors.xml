@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="blanco">#FFFFFF</color>
+    <color name="fondo_gris">#F2F3F5</color>
+    <color name="texto_oscuro">#1F2A44</color>
+    <color name="azul_logo">#2F6FDB</color>
+    <color name="azul_barra">#2F6AB8</color>
+    <color name="azul_barra_oscuro">#245593</color>
+</resources>

@@ -1,0 +1,27 @@
+# Compilación
+.gradle/
+build/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Android Studio
+.idea/
+*.iml
+.DS_Store
+
+# Configuración de cada ordenador
+local.properties
+
+# Binarios
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Claves y credenciales
+*.jks
+*.keystore
+keystore.properties
+google-services.json

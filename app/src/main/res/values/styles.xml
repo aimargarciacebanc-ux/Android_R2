@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Barra azul de arriba de cada pantalla -->
+    <style name="BarraSuperior">
+        <item name="android:background">@color/azul_barra</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Botón azul que se usa en el login y en el menú -->
+    <style name="BotonAzul" parent="Widget.AppCompat.Button">
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:background">@drawable/fondo_boton</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+</resources>
