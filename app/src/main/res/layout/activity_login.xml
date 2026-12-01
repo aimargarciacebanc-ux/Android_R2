@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/blanco"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    tools:ignore="VisualLintSystemUi">
 
     <!-- Barra superior -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
+        style="@style/BarraSuperior"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/azul_barra"
         app:titleTextColor="@color/blanco"
-        app:title="@string/iniciar_sesion"
+        app:title="@string/app_name"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
@@ -58,6 +61,7 @@
         android:layout_marginTop="12dp"/>
     <Button
         android:id="@+id/btnIniciarSesion"
+        style="@style/BotonAzul"
         android:layout_width="320dp"
         android:layout_height="wrap_content"
         android:minHeight="48dp"
@@ -78,6 +82,7 @@
         android:onClick="crearCuenta"
         android:padding="8dp"
         android:text="@string/crear_cuenta"
+        android:gravity="center"
         android:textColor="@color/azul_barra"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
