@@ -17,13 +17,9 @@ public class Usuario {
     @ColumnInfo(name = "contrasena")
     private String contrasena;
 
-    @ColumnInfo(name = "rol")
-    private String rol;
-
-    public Usuario(String usuario, String contrasena, String rol) {
+    public Usuario(String usuario, String contrasena) {
         this.usuario = usuario;
         this.contrasena = contrasena;
-        this.rol = rol;
     }
 
     // --- Getters y Setters
@@ -35,7 +31,4 @@ public class Usuario {
 
     public String getContrasena() { return contrasena; }
     public void setContrasena(String contrasena) { this.contrasena = contrasena; }
-
-    public String getRol() { return rol; }
-    public void setRol(String rol) { this.rol = rol; }
 }

@@ -21,7 +21,6 @@ public abstract class AppDatabase extends RoomDatabase {
 
     // Da acceso a las consultas de productos
     public abstract ProductoDao productoDao();
-    public abstract UsuarioDao usuarioDao();
 
     private static volatile AppDatabase INSTANCE;
     private static final int NUMBER_OF_THREADS = 4;

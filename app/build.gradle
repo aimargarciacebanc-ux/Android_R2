@@ -30,9 +30,6 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
 
-    // Bcrypt (hash contraseñas)
-    implementation 'at.favre.lib:bcrypt:0.10.2'
-
     // API REST
     implementation 'com.squareup.retrofit2:retrofit:2.11.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
