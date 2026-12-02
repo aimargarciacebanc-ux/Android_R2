@@ -16,7 +16,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 // Base de datos SQLite de la app
-@Database(entities = {Producto.class}, version = 1, exportSchema = false)
+@Database(entities = {Producto.class}, version = 2, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     // Da acceso a las consultas de productos
