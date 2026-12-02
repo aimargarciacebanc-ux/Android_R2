@@ -39,7 +39,7 @@
                 android:tag="productos"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:onClick="abrirComingSoon"
+                android:onClick="abrirCatalogo"
                 android:text="@string/menu_productos" />
 
             <Button
