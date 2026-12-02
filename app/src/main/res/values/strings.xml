@@ -8,6 +8,7 @@
     <string name="iniciar_sesion">Iniciar sesión</string>
     <string name="crear_cuenta">Crear cuenta</string>
     <string name="crear_cuenta_proximamente">Crear cuenta: próximamente</string>
+    <string name="error_campos_vacios">Rellena todos los campos</string>
     <string name="error_credenciales">Usuario o contraseña incorrectos</string>
 
     <!-- Menú -->
