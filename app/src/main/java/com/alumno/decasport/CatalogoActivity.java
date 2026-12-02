@@ -1,3 +1,9 @@
+/**
+ * Pantalla del catálogo: lee los productos de SQLite y los muestra en una lista.
+ * Mientras no hay API, si la tabla está vacía mete 10 productos de prueba.
+ * Autor: Aimar (Reto 2)
+ */
+
 package com.alumno.decasport;
 
 import android.os.Bundle;

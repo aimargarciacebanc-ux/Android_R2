@@ -1,3 +1,9 @@
+/**
+ * Artículo del catálogo. Es a la vez la tabla "productos" de SQLite (Room)
+ * y el objeto que llegará en JSON desde la API (Gson).
+ * Autor: Aimar (Reto 2)
+ */
+
 package com.alumno.decasport;
 
 import androidx.annotation.NonNull;
