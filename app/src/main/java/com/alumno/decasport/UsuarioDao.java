@@ -11,9 +11,9 @@ public interface UsuarioDao {
     void registrarUsuario(Usuario usuario);
 
     @Query("SELECT contrasena FROM usuarios WHERE usuario = :nombre")
-    Usuario obtenerUsuario(String nombre);
+    String obtenerContrasena(String nombre);
 
     @Query("SELECT rol FROM usuarios WHERE usuario = :nombre")
-    Usuario obtenerRol(String nombre);
+    String obtenerRol(String nombre);
 
 }
