@@ -8,6 +8,7 @@
     <string name="hint_contrasena">Pasahitza</string>
     <string name="iniciar_sesion">Saioa hasi</string>
     <string name="crear_cuenta">Kontua sortu</string>
+    <string name="error_campos_vacios">Bete eremu guztiak</string>
     <string name="crear_cuenta_proximamente">Kontua sortu: laster</string>
     <string name="error_credenciales">Erabiltzaile edo pasahitz okerra</string>
 
