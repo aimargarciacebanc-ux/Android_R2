@@ -1,3 +1,9 @@
+/**
+ * Base de datos SQLite de la app (decasport.db). Une las tablas con sus DAO
+ * y se abre una sola vez. Cada tabla nueva se añade en "entities".
+ * Autor: Aimar (Reto 2)
+ */
+
 package com.alumno.decasport;
 
 import android.content.Context;

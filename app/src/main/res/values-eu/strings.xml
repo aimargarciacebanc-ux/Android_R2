@@ -68,4 +68,10 @@
     <!-- Acerca de -->
     <string name="acerca_de">Honi buruz</string>
     <string name="contenido_acerca_de">KirolBat kirol-denda bat kudeatzeko aplikazioa da. Android ikastaroko ariketa gisa egin da.</string>
+
+    <!-- Katalogoa -->
+    <string name="catalogo">Katalogoa</string>
+    <string name="total_productos">Produktuak:</string>
+
+
 </resources>

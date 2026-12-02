@@ -1,3 +1,9 @@
+/**
+ * Consultas de la tabla "productos": guardar, leer, contar y vaciar.
+ * Room genera el código de cada método al compilar.
+ * Autor: Aimar (Reto 2)
+ */
+
 package com.alumno.decasport;
 
 import androidx.room.Dao;

@@ -1,4 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema general de la app: colores principales y barra de estado. Autor: Aimar (Reto 1) -->
     <style name="Theme.DecaSport" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="colorPrimary">@color/azul_barra</item>
         <item name="colorPrimaryDark">@color/azul_barra_oscuro</item>
