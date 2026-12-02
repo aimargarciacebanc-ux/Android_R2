@@ -43,20 +43,25 @@ public class LoginActivity extends AppCompatActivity {
             textUsuario.requestFocus();
             return;
         }
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            String hash = db.usuarioDao().obtenerContrasena(usr);
+            char[] psw = pswInput.toCharArray();
+            boolean ok = hash != null && PasswordUtils.verificarHash(psw, hash);
+            runOnUiThread(() -> {
+                if (!ok) {
+                    Toast.makeText(this, R.string.error_credenciales, Toast.LENGTH_SHORT).show();
+                    textContrasena.setText("");
+                    textUsuario.setText("");
+                    textUsuario.requestFocus();
+                    return;
+                }
+                AppDatabase.databaseWriteExecutor.execute(() -> {
+                    String rol = db.usuarioDao().obtenerRol(usr);
+                    lanzarMenu(usr, rol);
+                });
+            });
+        });
 
-        String hash = db.usuarioDao().obtenerContrasena(usr);
-        char[] psw = pswInput.toCharArray();
-        boolean ok = hash != null && PasswordUtils.verificarHash(psw, hash);
-        if (!ok) {
-            Toast.makeText(this, R.string.error_credenciales, Toast.LENGTH_SHORT).show();
-            textContrasena.setText("");
-            textUsuario.setText("");
-            textUsuario.requestFocus();
-            return;
-        }
-
-        String rol = db.usuarioDao().obtenerRol(usr);
-        lanzarMenu(usr, rol);
     }
 
     // Abre el menú y le pasa el nombre y el rol del usuario
