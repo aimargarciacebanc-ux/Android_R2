@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Colores de la app. Autor: Aimar (Reto 1) -->
 <resources>
     <color name="blanco">#FFFFFF</color>
     <color name="fondo_gris">#F2F3F5</color>
