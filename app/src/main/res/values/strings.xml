@@ -7,6 +7,7 @@
     <string name="hint_contrasena">Contraseña</string>
     <string name="iniciar_sesion">Iniciar sesión</string>
     <string name="registro">Registro</string>
+    <string name="confirmar_contrasena">Confirmar contraseña</string>
     <string name="crear_cuenta">Crear cuenta</string>
     <string name="crear_cuenta_proximamente">Crear cuenta: próximamente</string>
     <string name="error_campos_vacios">Rellena todos los campos</string>
