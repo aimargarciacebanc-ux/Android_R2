@@ -80,7 +80,7 @@
         android:layout_marginStart="30dp"
         android:layout_marginTop="10dp"/>
     <Button
-        android:id="@+id/btnIniciarSesion"
+        android:id="@+id/btnRegistrar"
         style="@style/BotonAzul"
         android:layout_width="320dp"
         android:layout_height="48dp"

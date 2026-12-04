@@ -75,7 +75,7 @@
 
     <!-- Botón de registro -->
     <Button
-        android:id="@+id/btnIniciarSesion"
+        android:id="@+id/btnRegistrar"
         style="@style/BotonAzul"
         android:layout_width="320dp"
         android:layout_height="wrap_content"
