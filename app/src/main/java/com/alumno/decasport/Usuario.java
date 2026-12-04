@@ -2,9 +2,10 @@ package com.alumno.decasport;
 
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "usuarios")
+@Entity(tableName = "usuarios", indices = {@Index(value = "usuario", unique = true)})
 public class Usuario {
 
     @PrimaryKey(autoGenerate = true)
