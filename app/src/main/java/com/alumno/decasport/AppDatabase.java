@@ -16,7 +16,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 // Base de datos SQLite de la app
-@Database(entities = {Producto.class, Usuario.class}, version = 2, exportSchema = false)
+@Database(entities = {Producto.class, Usuario.class}, version = 3, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     // Da acceso a las consultas de productos
@@ -37,6 +37,7 @@ public abstract class AppDatabase extends RoomDatabase {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                                     AppDatabase.class, "decasport.db")
+                            .fallbackToDestructiveMigration(true)
                             .build();
                 }
             }

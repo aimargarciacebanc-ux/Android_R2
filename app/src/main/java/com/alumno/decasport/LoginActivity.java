@@ -14,7 +14,7 @@ import com.alumno.decasport.seguridad.PasswordUtils;
 /**
  * Actividad que gestiona el inicio de sesión de los usuarios
  * @author Unai
- * @version 1.0
+ * @version 1.1
  * @since 2026-12-02
  */
 public class LoginActivity extends AppCompatActivity {
@@ -63,7 +63,8 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         AppDatabase.databaseWriteExecutor.execute(() -> {
-            String hash = db.usuarioDao().obtenerContrasena(usr);
+            String usrNorm = usr.toLowerCase();
+            String hash = db.usuarioDao().obtenerContrasena(usrNorm);
             char[] psw = pswInput.toCharArray();
             boolean ok = hash != null && PasswordUtils.verificarHash(psw, hash);
 
@@ -77,8 +78,10 @@ public class LoginActivity extends AppCompatActivity {
                 }
 
                 AppDatabase.databaseWriteExecutor.execute(() -> {
-                    String rol = db.usuarioDao().obtenerRol(usr);
-                    lanzarMenu(usr, rol);
+                    String rol = db.usuarioDao().obtenerRol(usrNorm);
+                    runOnUiThread(() -> {
+                        lanzarMenu(usr, rol);
+                    });
                 });
             });
         });
@@ -96,7 +99,9 @@ public class LoginActivity extends AppCompatActivity {
 
     // Se ejecuta al pulsar "Crear cuenta"
     public void crearCuenta(View view) {
-        Toast.makeText(this, R.string.crear_cuenta_proximamente, Toast.LENGTH_SHORT).show();
+        Intent i = new Intent(this, RegistroActivity.class);
+        startActivity(i);
+        finish();
     }
 
     /**

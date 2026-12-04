@@ -17,7 +17,8 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".MenuActivity" android:exported="false" />
+        <activity android:name=".MenuActivity" android:exported="false"/>
+        <activity android:name=".RegistroActivity" android:exported="false"/>
         <activity android:name=".ComingSoonActivity" android:exported="false" />
         <activity android:name=".AcercaDeActivity" android:exported="false" />
         <activity android:name=".CatalogoActivity" android:exported="false" />
