@@ -76,13 +76,11 @@ public class RegistroActivity extends AppCompatActivity {
             }
         });
 
-        btnRegistro.setOnClickListener(v -> {
-            viewModel.registrar(
-                    etUsr.getText().toString().trim(),
-                    etPsw.getText().toString().trim(),
-                    etConf.getText().toString().trim()
-            );
-        });
+        btnRegistro.setOnClickListener(v -> viewModel.registrar(
+                etUsr.getText().toString().trim(),
+                etPsw.getText().toString().trim(),
+                etConf.getText().toString().trim()
+        ));
     }
 
     /**
