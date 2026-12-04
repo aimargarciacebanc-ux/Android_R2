@@ -142,6 +142,8 @@ public class CatalogoActivity extends AppCompatActivity {
         p.setTipo(tipo);
         p.setPrecio(precio);
         p.setExistencias(existencias);
+        // Nombre de su foto en res/drawable: el código en minúsculas y con "_" (RUN-ZAP-001 -> run_zap_001)
+        p.setImagen(codigo.toLowerCase().replace("-", "_"));
         return p;
     }
 }
