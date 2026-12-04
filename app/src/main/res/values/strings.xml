@@ -76,4 +76,5 @@
     <!-- Catálogo -->
     <string name="catalogo">Catálogo</string>
     <string name="total_productos">Productos:</string>
+    <string name="todos">Todos</string>
 </resources>

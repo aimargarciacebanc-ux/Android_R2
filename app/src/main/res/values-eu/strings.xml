@@ -75,6 +75,7 @@
     <!-- Katalogoa -->
     <string name="catalogo">Katalogoa</string>
     <string name="total_productos">Produktuak:</string>
+    <string name="todos">Guztiak</string>
 
 
 </resources>
