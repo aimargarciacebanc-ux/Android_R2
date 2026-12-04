@@ -7,17 +7,22 @@
 package com.alumno.decasport;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class CatalogoActivity extends AppCompatActivity {
 
+    private Spinner spinnerTipos;
     private ListView listaProductos;
     private TextView txtTotal;
     private AppDatabase db;
@@ -27,27 +32,67 @@ public class CatalogoActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_catalogo);
 
+        spinnerTipos = findViewById(R.id.spinnerTipos);
         listaProductos = findViewById(R.id.listaProductos);
         txtTotal = findViewById(R.id.txtTotal);
         db = AppDatabase.getDatabase(this);
 
-        cargarProductos();
+        cargarTipos();
     }
 
-    // Lee los productos de SQLite fuera de la pantalla y luego los muestra
-    private void cargarProductos() {
+    // Rellena el desplegable con "Todos" y los tipos que hay en SQLite
+    private void cargarTipos() {
         AppDatabase.databaseWriteExecutor.execute(() -> {
             // Si la tabla está vacía, metemos los productos de prueba
             if (db.productoDao().contar() == 0) {
                 db.productoDao().insertarTodos(productosDePrueba());
             }
 
-            List<Producto> productos = db.productoDao().obtenerTodos();
+            List<String> tipos = new ArrayList<>();
+            tipos.add(getString(R.string.todos));
+            tipos.addAll(db.productoDao().obtenerTipos());
 
-            // Texto de cada fila de la lista
+            runOnUiThread(() -> {
+                ArrayAdapter<String> adaptador = new ArrayAdapter<>(this,
+                        android.R.layout.simple_spinner_item, tipos);
+                adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                spinnerTipos.setAdapter(adaptador);
+
+                // Al elegir un tipo, se recarga la lista
+                spinnerTipos.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                        if (position == 0) {
+                            cargarProductos(null);
+                        } else {
+                            cargarProductos(tipos.get(position));
+                        }
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                });
+            });
+        });
+    }
+
+    // Muestra los productos de un tipo. Si el tipo es null, muestra todos
+    private void cargarProductos(String tipo) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            List<Producto> productos;
+            if (tipo == null) {
+                productos = db.productoDao().obtenerTodos();
+            } else {
+                productos = db.productoDao().obtenerPorTipo(tipo);
+            }
+
+            // Texto de cada fila: nombre, precio con 2 decimales y stock
             List<String> filas = new ArrayList<>();
             for (Producto p : productos) {
-                filas.add(p.getNombre() + "\n" + p.getTipo() + " · " + p.getPrecio() + " € · Stock: " + p.getExistencias());
+                filas.add(p.getNombre() + "\n"
+                        + String.format(Locale.getDefault(), "%.2f €", p.getPrecio())
+                        + " · Stock: " + p.getExistencias());
             }
 
             // Los cambios en pantalla se hacen en el hilo principal
@@ -59,7 +104,6 @@ public class CatalogoActivity extends AppCompatActivity {
             });
         });
     }
-
     // Productos del Reto 1 para probar sin la API
     private List<Producto> productosDePrueba() {
         List<Producto> lista = new ArrayList<>();
