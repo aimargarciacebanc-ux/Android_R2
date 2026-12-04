@@ -77,6 +77,15 @@
     <!-- Katalogoa -->
     <string name="catalogo">Katalogoa</string>
     <string name="total_productos">Produktuak:</string>
+    <string name="todos">Guztiak</string>
+
+    <string name="ficha_articulo">Artikuluaren fitxa</string>
+    <string name="codigo">Kodea:</string>
+    <string name="tipo">Mota:</string>
+    <string name="precio">Prezioa:</string>
+    <string name="existencias">Izakinak:</string>
+    <string name="imagen_articulo">Artikuluaren irudia</string>
+    <string name="articulo_no_encontrado">Ez da artikulua aurkitu</string>
 
 
 </resources>

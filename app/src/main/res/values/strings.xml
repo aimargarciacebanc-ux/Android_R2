@@ -78,4 +78,15 @@
     <!-- Catálogo -->
     <string name="catalogo">Catálogo</string>
     <string name="total_productos">Productos:</string>
+    <string name="todos">Todos</string>
+
+    <string name="ficha_articulo">Ficha del artículo</string>
+    <string name="codigo">Código:</string>
+    <string name="tipo">Tipo:</string>
+    <string name="precio">Precio:</string>
+    <string name="existencias">Existencias:</string>
+    <string name="imagen_articulo">Imagen del artículo</string>
+    <string name="articulo_no_encontrado">No se ha encontrado el artículo</string>
+
+
 </resources>

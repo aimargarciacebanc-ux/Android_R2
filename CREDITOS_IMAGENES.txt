@@ -1,0 +1,64 @@
+Fotos de los productos de prueba de DecaSport (app Android, Reto 2)
+Todas son de Wikimedia Commons, con licencia libre. Reducidas a 500 px de ancho.
+Las licencias CC BY y CC BY-SA obligan a citar al autor: hay que mantener este archivo
+y mencionarlo en la memoria técnica.
+
+run_zap_001.jpg
+  Original: File:Running shoes.jpg
+  Autor: Tiia Monto
+  Licencia: CC BY-SA 4.0
+  Fuente: https://commons.wikimedia.org/wiki/File:Running_shoes.jpg
+
+run_cam_001.png
+  Original: File:T-shirt.png
+  Autor: Relativity
+  Licencia: CC0
+  Fuente: https://commons.wikimedia.org/wiki/File:T-shirt.png
+
+mon_moc_001.jpg
+  Original: File:Plecak Hiker 50 L HiMountain.jpg
+  Autor: WrS.tm.pl
+  Licencia: CC0
+  Fuente: https://commons.wikimedia.org/wiki/File:Plecak_Hiker_50_L_HiMountain.jpg
+
+mon_bot_001.jpg
+  Original: File:Hiking shoes Lowa.jpg
+  Autor: DocteurCosmos
+  Licencia: CC BY-SA 3.0
+  Fuente: https://commons.wikimedia.org/wiki/File:Hiking_shoes_Lowa.jpg
+
+mon_cha_001.jpg
+  Original: File:Windbreaker Jacket, Hood Outside.jpg
+  Autor: Ingolfson
+  Licencia: Public domain
+  Fuente: https://commons.wikimedia.org/wiki/File:Windbreaker_Jacket,_Hood_Outside.jpg
+
+fit_man_001.jpg
+  Original: File:Pair of 8kg dumbbells (Unsplash).jpg
+  Autor: Cyril Saulnier c_reel
+  Licencia: CC0
+  Fuente: https://commons.wikimedia.org/wiki/File:Pair_of_8kg_dumbbells_(Unsplash).jpg
+
+fit_esb_001.png
+  Original: File:Yoga mats.png
+  Autor: Sha89sha
+  Licencia: CC0
+  Fuente: https://commons.wikimedia.org/wiki/File:Yoga_mats.png
+
+fut_bal_001.jpg
+  Original: File:Li-Ning Size 5 Soccer Ball.jpg
+  Autor: TaurusEmerald
+  Licencia: CC BY-SA 4.0
+  Fuente: https://commons.wikimedia.org/wiki/File:Li-Ning_Size_5_Soccer_Ball.jpg
+
+cic_cas_001.jpg
+  Original: File:Bicycle white helmet from bikemate.jpg
+  Autor: Afifa Afrin
+  Licencia: CC BY-SA 4.0
+  Fuente: https://commons.wikimedia.org/wiki/File:Bicycle_white_helmet_from_bikemate.jpg
+
+nat_gaf_001.jpg
+  Original: File:Swimming goggles.JPG
+  Autor: Jpogi at  Wikipedia
+  Licencia: Public domain
+  Fuente: https://commons.wikimedia.org/wiki/File:Swimming_goggles.JPG
