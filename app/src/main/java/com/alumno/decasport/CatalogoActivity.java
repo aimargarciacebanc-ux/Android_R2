@@ -13,6 +13,7 @@ import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -26,6 +27,8 @@ public class CatalogoActivity extends AppCompatActivity {
     private ListView listaProductos;
     private TextView txtTotal;
     private AppDatabase db;
+    // Productos que se ven ahora en la lista (para saber cuál se ha pulsado)
+    private List<Producto> productosMostrados = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +39,17 @@ public class CatalogoActivity extends AppCompatActivity {
         listaProductos = findViewById(R.id.listaProductos);
         txtTotal = findViewById(R.id.txtTotal);
         db = AppDatabase.getDatabase(this);
+
+        // Al pulsar un artículo, se abre su ficha
+        listaProductos.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Producto p = productosMostrados.get(position);
+                Intent i = new Intent(CatalogoActivity.this, FichaArticuloActivity.class);
+                i.putExtra("codigo", p.getCodigo());
+                startActivity(i);
+            }
+        });
 
         cargarTipos();
     }
@@ -97,6 +111,7 @@ public class CatalogoActivity extends AppCompatActivity {
 
             // Los cambios en pantalla se hacen en el hilo principal
             runOnUiThread(() -> {
+                productosMostrados = productos;
                 ArrayAdapter<String> adaptador = new ArrayAdapter<>(this,
                         android.R.layout.simple_list_item_1, filas);
                 listaProductos.setAdapter(adaptador);
