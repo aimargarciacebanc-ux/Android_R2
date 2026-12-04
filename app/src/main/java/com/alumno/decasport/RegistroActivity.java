@@ -12,11 +12,38 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.alumno.decasport.viewmodel.RegistroViewModel;
 
+/**
+ * Pantalla de registro de la aplicación.
+ * <p>
+ * Se encarga únicamente de la interfaz: lee los datos de los campos,
+ * delega la lógica en {@link RegistroViewModel} y reacciona a los
+ * resultados que este publica (mostrando mensajes, navegando a otra
+ * pantalla, etc.).
+ * <p>
+ * Layout asociado: {@code R.layout.activity_registro}.
+ *
+ * @author Unai
+ * @version 1.0
+ * @see RegistroViewModel
+ * @since 04-12-26
+ */
 public class RegistroActivity extends AppCompatActivity {
 
     private RegistroViewModel viewModel;
     private EditText etUsr, etPsw, etConf;
 
+    /**
+     * Inicializa la pantalla de registro.
+     * <p>
+     * Crea el layout, enlaza las vistas, obtiene el
+     * {@link RegistroViewModel} y registra el observer y un listener
+     * del botón que reaccionan al clic del botón y el resultado del registro.
+     *
+     * @param savedInstanceState Estado guardado de la Activity si se está
+     *                           recreando (por ejemplo al rotar la pantalla),
+     *                           o {@code null} si es la primera vez que se crea
+     *                           la Activity.
+     */
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -57,6 +84,17 @@ public class RegistroActivity extends AppCompatActivity {
             );
         });
     }
+
+    /**
+     * Abre la pantalla de inicio de sesión y cierra la actual.
+     * <p>
+     * Crea un {@link Intent} explícito hacia {@link LoginActivity}, lo lanza
+     * con {@code startActivity} y llama a {@code finish()} para sacar la
+     * Activity actual de la pila de pantallas.
+     * <p>
+     * Se invoca normalmente cuando el registro termina con éxito, desde el
+     * observer que escucha el {@link RegistroViewModel.Resultado}.
+     */
     private void lanzarLogin() {
         Intent i = new Intent(this, LoginActivity.class);
         startActivity(i);
