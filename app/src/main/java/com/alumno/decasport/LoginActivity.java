@@ -14,10 +14,20 @@ import com.alumno.decasport.viewmodel.LoginViewModel;
 import com.alumno.decasport.viewmodel.NavEvent;
 
 /**
- * Actividad que gestiona el inicio de sesión de los usuarios
+ * Pantalla de login de la aplicación.
+ * <p>
+ * Se encarga únicamente de la interfaz: lee los datos de los campos,
+ * delega la lógica en {@link LoginViewModel} y reacciona a los
+ * resultados que este publica (mostrando mensajes, navegando a otra
+ * pantalla, etc.).
+ * <p>
+ * Layout asociado: {@code R.layout.activity_login}.
+ *
  * @author Unai
  * @version 1.1
- * @since 2026-12-02
+ * @see LoginViewModel
+ * @see NavEvent
+ * @since 04-12-26
  */
 public class LoginActivity extends AppCompatActivity {
 
@@ -25,10 +35,16 @@ public class LoginActivity extends AppCompatActivity {
     private LoginViewModel viewModel;
 
     /**
-     * Carga la actividad, la base de datos SQLite y los elementos interactuables de la vista.
-     * @param savedInstanceState If the activity is being re-initialized after
-     *     previously being shut down then this Bundle contains the data it most
-     *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+     * Inicializa la pantalla de login.
+     * <p>
+     * Crea el layout, enlaza las vistas, obtiene el
+     * {@link LoginViewModel} y registra los observer y los listener
+     * del botón y etiqueta que reaccionan al clic del ratón y el resultado del registro.
+     *
+     * @param savedInstanceState Estado guardado de la Activity si se está
+     *                           recreando (por ejemplo al rotar la pantalla),
+     *                           o {@code null} si es la primera vez que se crea
+     *                           la Activity.
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
