@@ -9,9 +9,11 @@
     <string name="registro">Registro</string>
     <string name="confirmar_contrasena">Confirmar contraseña</string>
     <string name="crear_cuenta">Crear cuenta</string>
+    <string name="usuario_no_existe">Usuario introducido no existe</string>
     <string name="crear_cuenta_proximamente">Crear cuenta: próximamente</string>
     <string name="error_campos_vacios">Rellena todos los campos</string>
     <string name="error_credenciales">Usuario o contraseña incorrectos</string>
+    <string name="error_login">Ha habido un error al iniciar sesión</string>
 
     <!-- Menú -->
     <string name="hola">Hola,</string>
@@ -76,4 +78,15 @@
     <!-- Catálogo -->
     <string name="catalogo">Catálogo</string>
     <string name="total_productos">Productos:</string>
+    <string name="todos">Todos</string>
+
+    <string name="ficha_articulo">Ficha del artículo</string>
+    <string name="codigo">Código:</string>
+    <string name="tipo">Tipo:</string>
+    <string name="precio">Precio:</string>
+    <string name="existencias">Existencias:</string>
+    <string name="imagen_articulo">Imagen del artículo</string>
+    <string name="articulo_no_encontrado">No se ha encontrado el artículo</string>
+
+
 </resources>

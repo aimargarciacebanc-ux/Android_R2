@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ficha de un artículo del catálogo. Autor: Aimar (Reto 2) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_gris"
+    android:orientation="vertical">
+
+    <!-- Barra azul con el nombre del artículo (se pone desde Java) -->
+    <TextView
+        android:id="@+id/txtNombre"
+        style="@style/BarraSuperior"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="@string/ficha_articulo" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Imagen del artículo -->
+            <ImageView
+                android:id="@+id/imgArticulo"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginBottom="16dp"
+                android:contentDescription="@string/imagen_articulo"
+                android:scaleType="fitCenter"
+                android:src="@android:drawable/ic_menu_gallery" />
+
+            <!-- Datos del artículo -->
+            <TextView
+                android:id="@+id/txtCodigo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/texto_oscuro"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txtTipo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/texto_oscuro"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txtPrecio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/texto_oscuro"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtExistencias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:textColor="@color/texto_oscuro"
+                android:textSize="16sp" />
+
+            <!-- Vuelve al catálogo -->
+            <Button
+                android:id="@+id/btnVolver"
+                style="@style/BotonAzul"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="@string/volver" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

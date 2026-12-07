@@ -2,106 +2,102 @@ package com.alumno.decasport;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.alumno.decasport.seguridad.PasswordUtils;
+import com.alumno.decasport.viewmodel.LoginViewModel;
+import com.alumno.decasport.viewmodel.NavEvent;
 
 /**
- * Actividad que gestiona el inicio de sesión de los usuarios
+ * Pantalla de login de la aplicación.
+ * <p>
+ * Se encarga únicamente de la interfaz: lee los datos de los campos,
+ * delega la lógica en {@link LoginViewModel} y reacciona a los
+ * resultados que este publica (mostrando mensajes, navegando a otra
+ * pantalla, etc.).
+ * <p>
+ * Layout asociado: {@code R.layout.activity_login}.
+ *
  * @author Unai
  * @version 1.1
- * @since 2026-12-02
+ * @see LoginViewModel
+ * @see NavEvent
+ * @since 04-12-26
  */
 public class LoginActivity extends AppCompatActivity {
 
-    private EditText textUsuario;
-    private EditText textContrasena;
-    protected AppDatabase db;
+    private EditText etUsr, etPsw;
+    private LoginViewModel viewModel;
 
     /**
-     * Carga la actividad, la base de datos SQLite y los elementos interactuables de la vista.
-     * @param savedInstanceState If the activity is being re-initialized after
-     *     previously being shut down then this Bundle contains the data it most
-     *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+     * Inicializa la pantalla de login.
+     * <p>
+     * Crea el layout, enlaza las vistas, obtiene el
+     * {@link LoginViewModel} y registra los observer y los listener
+     * del botón y etiqueta que reaccionan al clic del ratón y el resultado del registro.
+     *
+     * @param savedInstanceState Estado guardado de la Activity si se está
+     *                           recreando (por ejemplo al rotar la pantalla),
+     *                           o {@code null} si es la primera vez que se crea
+     *                           la Activity.
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        db = AppDatabase.getDatabase(this);
-        textUsuario = findViewById(R.id.usuario);
-        textContrasena = findViewById(R.id.contrasena);
-        Button buttonInicioSesion = findViewById(R.id.btnIniciarSesion);
-        buttonInicioSesion.setOnClickListener(v -> iniciarSesion(
-                conseguirTexto(textUsuario),
-                conseguirTexto(textContrasena)
+        etUsr = findViewById(R.id.usuario);
+        etPsw = findViewById(R.id.contrasena);
+
+        Button btnLogin = findViewById(R.id.btnIniciarSesion);
+        btnLogin.setOnClickListener(v -> viewModel.login(
+                conseguirTexto(etUsr),
+                conseguirTexto(etPsw)
         ));
-    }
 
-    /**
-     * Busca un usuario en la base de datos, recoge su contraseña asociada
-     * y la compara con el hash almacenado en la base de datos para verificar el inicio de sesión.
-     * Si la comparación devuelve {@code true}, lanza {@link #lanzarMenu(String, String)}, en caso de
-     * {@code false} muestra un mensaje de error, borra los campos y establece el focus en {@link #textUsuario}.
-     * @param usr Nombre de usuario introducido en {@link #textUsuario}.
-     * @param pswInput Contraseña introducida en {@link #textContrasena}.
-     */
-    public void iniciarSesion(String usr, String pswInput) {
+        TextView teRegistro = findViewById(R.id.teRegistro);
+        teRegistro.setOnClickListener(v -> viewModel.registro());
 
-        if (usr.isEmpty() || pswInput.isEmpty()) {
-            Toast.makeText(this, R.string.error_campos_vacios, Toast.LENGTH_SHORT).show();
-            textContrasena.setText("");
-            textUsuario.setText("");
-            textUsuario.requestFocus();
-            return;
-        }
-
-        AppDatabase.databaseWriteExecutor.execute(() -> {
-            String usrNorm = usr.toLowerCase();
-            String hash = db.usuarioDao().obtenerContrasena(usrNorm);
-            char[] psw = pswInput.toCharArray();
-            boolean ok = hash != null && PasswordUtils.verificarHash(psw, hash);
-
-            runOnUiThread(() -> {
-                if (!ok) {
+        viewModel = new ViewModelProvider(this).get(LoginViewModel.class);
+        viewModel.getNavEvent().observe(this, navEvent -> {
+            if (navEvent == null) return;
+            viewModel.onNavigationHandled();
+            if (navEvent instanceof NavEvent.IrAInicio) {
+                NavEvent.IrAInicio e = (NavEvent.IrAInicio) navEvent;
+                Intent i = new Intent(this, MenuActivity.class);
+                i.putExtra("usuario", e.usr);
+                i.putExtra("rol", e.rol);
+                startActivity(i);
+                finish();
+            }
+            if (navEvent instanceof NavEvent.IrARegistro) {
+                Intent i = new Intent(this, RegistroActivity.class);
+                startActivity(i);
+                finish();
+            }
+        });
+        viewModel.getResultado().observe(this, resultado -> {
+            switch (resultado) {
+                case CAMPOS_VACIOS:
+                    Toast.makeText(this, R.string.error_campos_vacios, Toast.LENGTH_SHORT).show();
+                    break;
+                case NO_EXISTE:
+                    Toast.makeText(this, R.string.usuario_no_existe, Toast.LENGTH_SHORT).show();
+                    break;
+                case CONTRASENA_INCORRECTA:
                     Toast.makeText(this, R.string.error_credenciales, Toast.LENGTH_SHORT).show();
-                    textContrasena.setText("");
-                    textUsuario.setText("");
-                    textUsuario.requestFocus();
-                    return;
-                }
-
-                AppDatabase.databaseWriteExecutor.execute(() -> {
-                    String rol = db.usuarioDao().obtenerRol(usrNorm);
-                    runOnUiThread(() -> {
-                        lanzarMenu(usr, rol);
-                    });
-                });
-            });
+                    break;
+                case ERROR:
+                    Toast.makeText(this, R.string.error_login, Toast.LENGTH_SHORT).show();
+                    break;
+            }
         });
 
-    }
-
-    // Abre el menú y le pasa el nombre y el rol del usuario
-    private void lanzarMenu(String usuario, String rol) {
-        Intent i = new Intent(this, MenuActivity.class);
-        i.putExtra("usuario", usuario);
-        i.putExtra("rol", rol);
-        startActivity(i);
-        finish();
-    }
-
-    // Se ejecuta al pulsar "Crear cuenta"
-    public void crearCuenta(View view) {
-        Intent i = new Intent(this, RegistroActivity.class);
-        startActivity(i);
-        finish();
     }
 
     /**

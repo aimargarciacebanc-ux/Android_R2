@@ -13,6 +13,8 @@
     <string name="error_campos_vacios">Bete eremu guztiak</string>
     <string name="crear_cuenta_proximamente">Kontua sortu: laster</string>
     <string name="error_credenciales">Erabiltzaile edo pasahitz okerra</string>
+    <string name="usuario_no_existe">Sartutako erabiltzailea ez dago</string>
+    <string name="error_login">Errore bat gertatu da saioa hastean</string>
 
     <!-- Menú -->
     <string name="hola">Kaixo,</string>
@@ -75,6 +77,15 @@
     <!-- Katalogoa -->
     <string name="catalogo">Katalogoa</string>
     <string name="total_productos">Produktuak:</string>
+    <string name="todos">Guztiak</string>
+
+    <string name="ficha_articulo">Artikuluaren fitxa</string>
+    <string name="codigo">Kodea:</string>
+    <string name="tipo">Mota:</string>
+    <string name="precio">Prezioa:</string>
+    <string name="existencias">Izakinak:</string>
+    <string name="imagen_articulo">Artikuluaren irudia</string>
+    <string name="articulo_no_encontrado">Ez da artikulua aurkitu</string>
 
 
 </resources>
