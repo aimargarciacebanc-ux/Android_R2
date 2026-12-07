@@ -1,5 +1,7 @@
 package com.alumno.decasport.viewmodel;
 
+import java.io.NotActiveException;
+
 /**
  * Representa un evento de navegación emitido por el ViewModel.
  * La Activity lo observa y decide a qué pantalla ir según el subtipo recibido.
@@ -32,4 +34,9 @@ public abstract class NavEvent {
      * Evento para navegar a la pantalla de registro.
      */
     public static final class IrARegistro extends NavEvent {}
+
+    /**
+     * Evento para navegar a la pantalla de login
+     */
+    public static final class IrALogin extends NavEvent {}
 }
