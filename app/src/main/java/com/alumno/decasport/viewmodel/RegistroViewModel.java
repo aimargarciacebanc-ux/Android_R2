@@ -37,6 +37,26 @@ public class RegistroViewModel extends AndroidViewModel {
     public enum Resultado { EXITO, CAMPOS_VACIOS, USUARIO_EXISTE, ERROR, CONTRASENAS_DIFERENTES }
     private final UsuarioDao usuarioDao;
     private final MutableLiveData<Resultado> resultado = new MutableLiveData<>();
+    private final MutableLiveData<NavEvent> navEvent = new MutableLiveData<>();
+
+    /**
+     * Devuelve el evento de navegación pendiente para que la Activity lo observe.
+     * Solo expone lectura; la modificación se hace dentro del ViewModel.
+     *
+     * @return LiveData con el evento de navegación, o {@code null} si no hay ninguno pendiente.
+     */
+    public LiveData<NavEvent> getNavEvent() {
+        return navEvent;
+    }
+
+    /**
+     * Marca el evento de navegación como consumido.
+     * La Activity debe llamarlo tras gestionar el evento para evitar que se repita
+     * al rotar la pantalla. Debe invocarse desde el hilo principal.
+     */
+    public void onNavigationHandled() {
+        navEvent.setValue(null);
+    }
 
     /**
      * Constructor del ViewModel de registro.
@@ -143,4 +163,6 @@ public class RegistroViewModel extends AndroidViewModel {
             }
         });
     }
+
+    public void volverALogin() { navEvent.setValue(new NavEvent.IrALogin()); }
 }

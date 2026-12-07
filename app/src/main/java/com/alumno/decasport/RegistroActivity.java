@@ -4,12 +4,14 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.alumno.decasport.viewmodel.NavEvent;
 import com.alumno.decasport.viewmodel.RegistroViewModel;
 
 /**
@@ -53,8 +55,16 @@ public class RegistroActivity extends AppCompatActivity {
         etPsw = findViewById(R.id.contrasena);
         etConf = findViewById(R.id.conf_contrasena);
         Button btnRegistro = findViewById(R.id.btnRegistrar);
+        TextView teLogin = findViewById(R.id.teVolverALogin);
 
         viewModel = new ViewModelProvider(this).get(RegistroViewModel.class);
+        viewModel.getNavEvent().observe(this, navEvent -> {
+            if (navEvent == null) return;
+            viewModel.onNavigationHandled();
+            if (navEvent instanceof NavEvent.IrALogin) {
+                lanzarLogin();
+            }
+        });
         viewModel.getResultado().observe(this, resultado -> {
             switch (resultado) {
                 case EXITO:
@@ -81,6 +91,7 @@ public class RegistroActivity extends AppCompatActivity {
                 etPsw.getText().toString().trim(),
                 etConf.getText().toString().trim()
         ));
+        teLogin.setOnClickListener(v -> viewModel.volverALogin());
     }
 
     /**

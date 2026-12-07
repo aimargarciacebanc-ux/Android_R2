@@ -15,6 +15,7 @@
     <string name="error_credenciales">Erabiltzaile edo pasahitz okerra</string>
     <string name="usuario_no_existe">Sartutako erabiltzailea ez dago</string>
     <string name="error_login">Errore bat gertatu da saioa hastean</string>
+    <string name="ya_tienes_cuenta">Baduzu konturik? Hasi saioa</string>
 
     <!-- Menú -->
     <string name="hola">Kaixo,</string>
