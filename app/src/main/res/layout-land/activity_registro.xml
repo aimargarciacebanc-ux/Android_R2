@@ -49,7 +49,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginStart="30dp"
         android:layout_marginEnd="30dp"
-        android:layout_marginTop="70dp"/>
+        android:layout_marginTop="50dp"/>
     <EditText
         android:id="@+id/contrasena"
         android:layout_width="0dp"
@@ -64,7 +64,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="30dp"
         android:layout_marginStart="30dp"
-        android:layout_marginTop="10dp"/>
+        android:layout_marginTop="5dp"/>
     <EditText
         android:id="@+id/conf_contrasena"
         android:layout_width="0dp"
@@ -78,15 +78,27 @@
         app:layout_constraintTop_toBottomOf="@+id/contrasena"
         android:layout_marginEnd="30dp"
         android:layout_marginStart="30dp"
-        android:layout_marginTop="10dp"/>
+        android:layout_marginTop="5dp"/>
     <Button
         android:id="@+id/btnRegistrar"
         style="@style/BotonAzul"
         android:layout_width="320dp"
         android:layout_height="48dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="10dp"
         android:text="@string/crear_cuenta"
         app:layout_constraintStart_toEndOf="@id/imgMontana"
         app:layout_constraintTop_toBottomOf="@+id/conf_contrasena"
         app:layout_constraintEnd_toEndOf="parent"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:minHeight="48dp"
+        android:textColor="@color/azul_barra"
+        android:padding="8dp"
+        android:text="@string/ya_tienes_cuenta"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/btnRegistrar"
+        app:layout_constraintStart_toEndOf="@id/imgMontana"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="15dp"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

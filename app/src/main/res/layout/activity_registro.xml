@@ -87,4 +87,17 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/conf_contrasena"/>
+    <!--Texto para volver a Login-->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:minHeight="48dp"
+        android:textColor="@color/azul_barra"
+        android:padding="8dp"
+        android:text="@string/ya_tienes_cuenta"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/btnRegistrar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="15dp"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
