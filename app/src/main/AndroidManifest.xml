@@ -24,6 +24,7 @@
         <activity android:name=".CatalogoActivity" android:exported="false" />
         <activity android:name=".FichaArticuloActivity" android:exported="false" />
         <activity android:name=".SeleccionArticulosActivity" android:exported="false" />
+        <activity android:name=".ResumenPedidoActivity" android:exported="false" />
     </application>
 
 </manifest>

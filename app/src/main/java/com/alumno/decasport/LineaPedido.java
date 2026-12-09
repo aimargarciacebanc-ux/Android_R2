@@ -1,11 +1,13 @@
 /**
  * Representa una línea del pedido actual: un producto y cuántas unidades se han elegido.
  * No es una tabla de Room, solo vive en memoria mientras el usuario arma su pedido.
- * Autor: [Tu nombre] (Reto 2)
+ * Autor: Hugo Rayo (Reto 2)
  */
 package com.alumno.decasport;
 
-public class LineaPedido {
+import java.io.Serializable;
+
+public class LineaPedido implements Serializable {
     private final Producto producto;
     private final int cantidad;
 

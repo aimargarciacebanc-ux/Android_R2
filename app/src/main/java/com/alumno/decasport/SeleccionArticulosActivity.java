@@ -1,19 +1,22 @@
 /**
  * Pantalla de selección de artículos y cálculo del pedido: lee los productos de SQLite,
  * deja elegir cantidad por producto respetando el stock, y calcula el total en vivo.
- * Autor: [Tu nombre] (Reto 2)
+ * Al confirmar, abre la pantalla de resumen final del pedido.
+ * Autor: Hugo Rayo (Reto 2)
  */
 package com.alumno.decasport;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -69,9 +72,10 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
         txtTotalPedido.setText(String.format(Locale.getDefault(), "%.2f €", total));
     }
 
-    // Arma la lista de líneas del pedido (solo productos con cantidad > 0) y muestra el resumen
+    // Arma la lista de líneas del pedido (solo productos con cantidad > 0)
+    // y abre la pantalla de resumen final antes de confirmar
     private void confirmarPedido() {
-        List<LineaPedido> lineas = new ArrayList<>();
+        ArrayList<LineaPedido> lineas = new ArrayList<>();
         double total = 0;
 
         for (Producto p : productosMostrados) {
@@ -88,31 +92,15 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
             return;
         }
 
-        mostrarResumen(lineas, total);
-    }
+        // Generamos nº de pedido y fecha para el resumen
+        String numeroPedido = "PED-" + new SimpleDateFormat("yyyyMMddHHmmss", Locale.getDefault()).format(new Date());
+        String fecha = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
 
-    // Muestra un resumen simple del pedido antes de confirmarlo
-    private void mostrarResumen(List<LineaPedido> lineas, double total) {
-        StringBuilder resumen = new StringBuilder();
-        for (LineaPedido linea : lineas) {
-            resumen.append(linea.getCantidad())
-                    .append(" x ")
-                    .append(linea.getProducto().getNombre())
-                    .append(" — ")
-                    .append(String.format(Locale.getDefault(), "%.2f €", linea.getSubtotal()))
-                    .append("\n");
-        }
-        resumen.append("\n").append(getString(R.string.total_pedido))
-                .append(" ").append(String.format(Locale.getDefault(), "%.2f €", total));
-
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.confirmar_pedido)
-                .setMessage(resumen.toString())
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    // Aquí engancharía el siguiente paso del flujo (pago, guardar pedido, etc.)
-                    Toast.makeText(this, R.string.pedido_confirmado, Toast.LENGTH_LONG).show();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        Intent i = new Intent(this, ResumenPedidoActivity.class);
+        i.putExtra("numeroPedido", numeroPedido);
+        i.putExtra("fecha", fecha);
+        i.putExtra("total", total);
+        i.putExtra("lineas", lineas);
+        startActivity(i);
     }
 }

@@ -76,6 +76,16 @@
     <string name="acerca_de">Acerca de</string>
     <string name="contenido_acerca_de">DecaSport es una aplicación para gestionar una tienda de deportes. Ha sido desarrollada como ejercicio del curso de Android.</string>
 
+    <!-- Acerca de: datos de contacto de la empresa (PLACEHOLDER — pide los valores reales a tu compañero) -->
+    <string name="telefono_empresa">900000000</string>
+    <string name="email_empresa">info@decasport.com</string>
+    <string name="direccion_empresa">Calle Ejemplo 1, Madrid</string>
+    <string name="error_app_externa">No se ha podido abrir la aplicación</string>
+    <string name="delegacion_empresa">Delegación central</string>
+    <string name="llamar_empresa">Llamar</string>
+    <string name="correo_empresa">Enviar correo</string>
+    <string name="mapa_empresa">Ver en el mapa</string>
+
     <!-- Catálogo -->
     <string name="catalogo">Catálogo</string>
     <string name="total_productos">Productos:</string>
@@ -89,5 +99,25 @@
     <string name="imagen_articulo">Imagen del artículo</string>
     <string name="articulo_no_encontrado">No se ha encontrado el artículo</string>
 
+    <!-- Selección de artículos y cálculo del pedido -->
+    <string name="total_pedido">Total:</string>
+    <string name="confirmar_pedido">Confirmar Pedido</string>
+    <string name="sin_stock">No queda más stock</string>
+    <string name="sin_productos_seleccionados">Selecciona al menos un artículo</string>
+    <string name="pedido_confirmado">Pedido confirmado</string>
+    <string name="sumar_cantidad">Sumar</string>
+    <string name="restar_cantidad">Restar</string>
+    <string name="eliminar_linea">Eliminar línea</string>
+
+    <!-- Resumen y confirmación del pedido -->
+    <string name="resumen_pedido">Resumen del pedido</string>
+    <string name="numero_pedido">Nº de pedido:</string>
+    <string name="fecha_pedido">Fecha:</string>
+    <string name="comercial">Comercial:</string>
+    <string name="partner">Partner:</string>
+    <string name="comercial_valor_prueba">Admin</string>
+    <string name="partner_valor_prueba">Cliente genérico</string>
+    <string name="detalle_articulos">Detalle de artículos</string>
+    <string name="importe_total">Importe total:</string>
 
 </resources>
