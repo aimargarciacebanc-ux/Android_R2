@@ -89,5 +89,13 @@
     <string name="imagen_articulo">Imagen del artículo</string>
     <string name="articulo_no_encontrado">No se ha encontrado el artículo</string>
 
+    <!-- Selección de artículos y cálculo del pedido -->
+    <string name="total_pedido">Total:</string>
+    <string name="confirmar_pedido">Confirmar Pedido</string>
+    <string name="sin_stock">No queda más stock</string>
+    <string name="sin_productos_seleccionados">Selecciona al menos un artículo</string>
+    <string name="pedido_confirmado">Pedido confirmado</string>
+    <string name="sumar_cantidad">Sumar</string>
+    <string name="restar_cantidad">Restar</string>
 
 </resources>

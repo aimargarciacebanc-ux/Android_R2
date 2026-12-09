@@ -43,11 +43,19 @@ public class MenuActivity extends AppCompatActivity {
         i.putExtra("seccion", (String) boton.getTag());
         startActivity(i);
     }
+
     // Abre el catálogo de productos
     public void abrirCatalogo(View view) {
         Intent i = new Intent(this, CatalogoActivity.class);
         startActivity(i);
     }
+
+    // Abre la selección de artículos y cálculo del pedido
+    public void abrirSeleccionArticulos(View view) {
+        Intent i = new Intent(this, SeleccionArticulosActivity.class);
+        startActivity(i);
+    }
+
     // Abre la ventana "Acerca de"
     public void lanzarAcercaDe(View view) {
         Intent i = new Intent(this, AcercaDeActivity.class);
