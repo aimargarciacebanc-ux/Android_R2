@@ -48,6 +48,7 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
     // Trae todos los productos de SQLite (ya insertados por CatalogoActivity)
     private void cargarProductos() {
         AppDatabase.databaseWriteExecutor.execute(() -> {
+            DatosPrueba.cargarProductosSiFaltan(db);
             List<Producto> productos = db.productoDao().obtenerTodos();
 
             runOnUiThread(() -> {
