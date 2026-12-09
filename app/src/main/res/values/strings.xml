@@ -90,15 +90,4 @@
     <string name="articulo_no_encontrado">No se ha encontrado el artículo</string>
 
 
-
-    <!-- Datos corporativos -->
-    <string name="delegacion_empresa">Delegación de Gipuzkoa</string>
-    <string name="llamar_empresa">Llamar</string>
-    <string name="correo_empresa">Enviar correo</string>
-    <string name="mapa_empresa">Ver mapa</string>
-    <string name="error_app_externa">No hay ninguna aplicación disponible</string>
-    <!-- Datos de ejemplo para la tienda ficticia -->
-    <string name="direccion_empresa" translatable="false">Donostia / San Sebastián, Gipuzkoa, España</string>
-    <string name="telefono_empresa" translatable="false">+34943000000</string>
-    <string name="email_empresa" translatable="false">info@decasport.example</string>
 </resources>

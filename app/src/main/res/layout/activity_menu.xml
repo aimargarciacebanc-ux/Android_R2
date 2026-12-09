@@ -48,7 +48,7 @@
                 android:tag="ventas"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:onClick="abrirComingSoon"
+                android:onClick="abrirSeleccionArticulos"
                 android:text="@string/menu_ventas" />
 
             <Button
