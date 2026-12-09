@@ -76,10 +76,10 @@
     <string name="acerca_de">Acerca de</string>
     <string name="contenido_acerca_de">DecaSport es una aplicación para gestionar una tienda de deportes. Ha sido desarrollada como ejercicio del curso de Android.</string>
 
-    <!-- Acerca de: datos de contacto de la empresa (PLACEHOLDER — pide los valores reales a tu compañero) -->
-    <string name="telefono_empresa">900000000</string>
-    <string name="email_empresa">info@decasport.com</string>
-    <string name="direccion_empresa">Calle Ejemplo 1, Madrid</string>
+    <!-- Acerca de: datos de contacto de la empresa -->
+    <string name="telefono_empresa" translatable="false">943000000</string>
+    <string name="email_empresa" translatable="false">decasportandroide@gmail.com</string>
+    <string name="direccion_empresa" translatable="false">Donostia / San Sebastián, Gipuzkoa, España</string>
     <string name="error_app_externa">No se ha podido abrir la aplicación</string>
     <string name="delegacion_empresa">Delegación central</string>
     <string name="llamar_empresa">Llamar</string>

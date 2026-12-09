@@ -88,7 +88,26 @@
     <string name="imagen_articulo">Artikuluaren irudia</string>
     <string name="articulo_no_encontrado">Ez da artikulua aurkitu</string>
 
+    <!-- Artikuluen aukeraketa eta eskaeraren kalkulua -->
+    <string name="total_pedido">Guztira:</string>
+    <string name="confirmar_pedido">Eskaera berretsi</string>
+    <string name="sin_stock">Ez dago stock gehiago</string>
+    <string name="sin_productos_seleccionados">Hautatu gutxienez artikulu bat</string>
+    <string name="pedido_confirmado">Eskaera berretsia</string>
+    <string name="sumar_cantidad">Gehitu</string>
+    <string name="restar_cantidad">Kendu</string>
+    <string name="eliminar_linea">Lerroa ezabatu</string>
 
+    <!-- Eskaeraren laburpena eta berrespena -->
+    <string name="resumen_pedido">Eskaeraren laburpena</string>
+    <string name="numero_pedido">Eskaera zenbakia:</string>
+    <string name="fecha_pedido">Data:</string>
+    <string name="comercial">Komertziala:</string>
+    <string name="partner">Partner:</string>
+    <string name="comercial_valor_prueba">Admin</string>
+    <string name="partner_valor_prueba">Bezero generikoa</string>
+    <string name="detalle_articulos">Artikuluen xehetasunak</string>
+    <string name="importe_total">Guztizko zenbatekoa:</string>
 
     <!-- Datos corporativos -->
     <string name="delegacion_empresa">Gipuzkoako ordezkaritza</string>
