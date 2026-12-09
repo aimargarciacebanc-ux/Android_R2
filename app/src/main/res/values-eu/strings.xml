@@ -89,4 +89,11 @@
     <string name="articulo_no_encontrado">Ez da artikulua aurkitu</string>
 
 
+
+    <!-- Datos corporativos -->
+    <string name="delegacion_empresa">Gipuzkoako ordezkaritza</string>
+    <string name="llamar_empresa">Deitu</string>
+    <string name="correo_empresa">Mezua bidali</string>
+    <string name="mapa_empresa">Mapa ikusi</string>
+    <string name="error_app_externa">Ez dago aplikaziorik erabilgarri</string>
 </resources>
