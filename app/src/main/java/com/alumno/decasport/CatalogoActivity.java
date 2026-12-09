@@ -99,20 +99,11 @@ public class CatalogoActivity extends AppCompatActivity {
                 productos = db.productoDao().obtenerPorTipo(tipo);
             }
 
-            // Texto de cada fila: nombre, precio con 2 decimales y stock
-            List<String> filas = new ArrayList<>();
-            for (Producto p : productos) {
-                filas.add(p.getNombre() + "\n"
-                        + String.format(Locale.getDefault(), "%.2f €", p.getPrecio())
-                        + " · Stock: " + p.getExistencias());
-            }
-
             // Los cambios en pantalla se hacen en el hilo principal
             runOnUiThread(() -> {
                 productosMostrados = productos;
-                ArrayAdapter<String> adaptador = new ArrayAdapter<>(this,
-                        android.R.layout.simple_list_item_1, filas);
-                listaProductos.setAdapter(adaptador);
+                // Cada fila con su foto, nombre, precio y stock (item_catalogo.xml)
+                listaProductos.setAdapter(new CatalogoAdapter(this, productos));
                 txtTotal.setText(getString(R.string.total_productos) + " " + productos.size());
             });
         });
