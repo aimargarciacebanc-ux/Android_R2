@@ -120,4 +120,8 @@
     <string name="detalle_articulos">Detalle de artículos</string>
     <string name="importe_total">Importe total:</string>
 
+    <string name="actualizando_catalogo">Actualizando catálogo…</string>
+    <string name="sin_conexion_api">Sin conexión con la API: se muestra la copia guardada</string>
+    <string name="error_api">La API no ha devuelto productos: se muestra la copia guardada</string>
+    <string name="tipo_otros">Otros</string>
 </resources>

@@ -115,4 +115,9 @@
     <string name="correo_empresa">Mezua bidali</string>
     <string name="mapa_empresa">Mapa ikusi</string>
     <string name="error_app_externa">Ez dago aplikaziorik erabilgarri</string>
+
+    <string name="actualizando_catalogo">Katalogoa eguneratzen…</string>
+    <string name="sin_conexion_api">Ez dago APIarekin konexiorik: gordetako kopia erakusten da</string>
+    <string name="error_api">APIak ez du produkturik itzuli: gordetako kopia erakusten da</string>
+    <string name="tipo_otros">Besteak</string>
 </resources>
