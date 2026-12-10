@@ -2,7 +2,7 @@
  * Adapter de la lista de selección: pinta cada producto con su selector de cantidad
  * y respeta el stock disponible (existencias). Avisa a la Activity cuando cambia algo
  * para que recalcule el total.
- * Autor: Hugo (Reto 2)
+ * Autor: Hugo Rayo (Reto 2)
  */
 package com.alumno.decasport;
 

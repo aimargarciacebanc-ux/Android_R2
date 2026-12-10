@@ -9,10 +9,11 @@ package com.alumno.decasport;
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
+import java.io.Serializable;
 
 // Artículo del catálogo: tabla de SQLite y objeto JSON de la API
 @Entity(tableName = "productos")
-public class Producto {
+public class Producto implements Serializable {
 
     @PrimaryKey
     @NonNull
