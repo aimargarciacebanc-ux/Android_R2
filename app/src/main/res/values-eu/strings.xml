@@ -15,7 +15,6 @@
     <string name="error_credenciales">Erabiltzaile edo pasahitz okerra</string>
     <string name="usuario_no_existe">Sartutako erabiltzailea ez dago</string>
     <string name="error_login">Errore bat gertatu da saioa hastean</string>
-    <string name="ya_tienes_cuenta">Baduzu konturik? Hasi saioa</string>
 
     <!-- Menú -->
     <string name="hola">Kaixo,</string>
@@ -96,4 +95,20 @@
     <string name="correo_empresa">Mezua bidali</string>
     <string name="mapa_empresa">Mapa ikusi</string>
     <string name="error_app_externa">Ez dago aplikaziorik erabilgarri</string>
+    <string name="menu_exportar">Ordezkaritzara bidali</string>
+
+    <string name="confirmar_pedido">Eskaera berretsi</string>
+    <string name="pedido_confirmado">Eskaera ondo gorde da</string>
+    <string name="restar_cantidad">Kopurua gutxitu</string>
+    <string name="sin_productos_seleccionados">Hautatu gutxienez produktu bat</string>
+    <string name="sin_stock">Ez dago stock gehiago</string>
+    <string name="sumar_cantidad">Kopurua handitu</string>
+    <string name="total_pedido">Eskaeraren guztizkoa</string>
+    <string name="ya_tienes_cuenta">Baduzu konturik?</string>
+    <string name="menu_historial">Eguneko eskaerak</string>
+    <string name="seleccionar_partner">Partnerra hautatu</string>
+    <string name="sin_partners">Sortu lehenik partner bat Bezeroak atalean.</string>
+    <string name="sin_catalogo">Ireki Produktuak eta stocka katalogoa kargatzeko.</string>
+    <string name="error_guardar_pedido">Ezin izan da eskaera gorde</string>
+    <string name="error_leer_datos">Ezin izan dira datuak irakurri</string>
 </resources>

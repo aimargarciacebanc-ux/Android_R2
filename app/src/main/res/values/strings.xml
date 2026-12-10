@@ -14,7 +14,6 @@
     <string name="error_campos_vacios">Rellena todos los campos</string>
     <string name="error_credenciales">Usuario o contraseña incorrectos</string>
     <string name="error_login">Ha habido un error al iniciar sesión</string>
-    <string name="ya_tienes_cuenta">¿Ya tienes cuenta? Inicia Sesión</string>
 
     <!-- Menú -->
     <string name="hola">Hola,</string>
@@ -90,4 +89,31 @@
     <string name="articulo_no_encontrado">No se ha encontrado el artículo</string>
 
 
+
+    <!-- Datos corporativos -->
+    <string name="delegacion_empresa">Delegación de Gipuzkoa</string>
+    <string name="llamar_empresa">Llamar</string>
+    <string name="correo_empresa">Enviar correo</string>
+    <string name="mapa_empresa">Ver mapa</string>
+    <string name="error_app_externa">No hay ninguna aplicación disponible</string>
+    <!-- Datos de ejemplo para la tienda ficticia -->
+    <string name="direccion_empresa" translatable="false">Donostia / San Sebastián, Gipuzkoa, España</string>
+    <string name="telefono_empresa" translatable="false">+34943000000</string>
+    <string name="email_empresa" translatable="false">info@decasport.example</string>
+    <string name="menu_exportar">Enviar a delegación</string>
+
+    <string name="confirmar_pedido">Confirmar pedido</string>
+    <string name="pedido_confirmado">Pedido guardado correctamente</string>
+    <string name="restar_cantidad">Restar cantidad</string>
+    <string name="sin_productos_seleccionados">Selecciona al menos un producto</string>
+    <string name="sin_stock">No hay más stock disponible</string>
+    <string name="sumar_cantidad">Sumar cantidad</string>
+    <string name="total_pedido">Total del pedido</string>
+    <string name="ya_tienes_cuenta">¿Ya tienes cuenta?</string>
+    <string name="menu_historial">Pedidos del día</string>
+    <string name="seleccionar_partner">Seleccionar partner</string>
+    <string name="sin_partners">Crea primero un partner en Clientes.</string>
+    <string name="sin_catalogo">Abre Productos y stock para cargar el catálogo.</string>
+    <string name="error_guardar_pedido">No se pudo guardar el pedido</string>
+    <string name="error_leer_datos">No se pudieron leer los datos</string>
 </resources>

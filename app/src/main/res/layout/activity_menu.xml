@@ -23,14 +23,14 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Todos los botones abren la pantalla "Coming soon" -->
+            <!-- Accesos a gestión y otras secciones -->
             <Button
                 android:id="@+id/clientes"
                 style="@style/BotonAzul"
-                android:tag="clientes"
+                android:tag="partners"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:onClick="abrirComingSoon"
+                android:onClick="abrirGestion"
                 android:text="@string/menu_clientes" />
 
             <Button
@@ -77,6 +77,24 @@
                 android:layout_height="52dp"
                 android:onClick="abrirComingSoon"
                 android:text="@string/menu_almacenes" />
+
+            <Button
+                android:id="@+id/historial_pedidos"
+                style="@style/BotonAzul"
+                android:tag="historial"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:onClick="abrirGestion"
+                android:text="@string/menu_historial" />
+
+            <Button
+                android:id="@+id/exportar_datos"
+                style="@style/BotonAzul"
+                android:tag="exportar"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:onClick="abrirGestion"
+                android:text="@string/menu_exportar" />
 
             <!-- Abre la ventana "Acerca de" -->
             <Button
