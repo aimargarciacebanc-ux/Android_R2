@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 import java.io.Serializable;
+import com.google.gson.annotations.SerializedName;
 
 // Artículo del catálogo: tabla de SQLite y objeto JSON de la API
 @Entity(tableName = "productos")
@@ -17,11 +18,15 @@ public class Producto implements Serializable {
 
     @PrimaryKey
     @NonNull
+    // En la API puede llamarse "codigo" o "id"
+    @SerializedName(value = "codigo", alternate = {"id"})
     private String codigo = "";
     private String nombre;
     private String tipo;
     private String imagen;
     private double precio;
+    // En la API puede llamarse "existencias" o "cantidad"
+    @SerializedName(value = "existencias", alternate = {"cantidad"})
     private int existencias;
 
     // Room y Gson crean el objeto vacío y luego lo rellenan
