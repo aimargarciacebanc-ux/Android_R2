@@ -1,11 +1,13 @@
 /**
- * Pantalla del catálogo: lee los productos de SQLite y los muestra en una lista.
- * Mientras no hay API, si la tabla está vacía mete 10 productos de prueba.
+ * Pantalla del catálogo: al abrirse pide los productos a la API REST y los guarda en SQLite.
+ * Si no hay conexión, muestra la copia guardada (o los productos de prueba si no hay nada).
+ * Muestra los artículos con foto, filtrados por tipo, y abre su ficha al pulsarlos.
  * Autor: Aimar (Reto 2)
  */
 
 package com.alumno.decasport;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -13,13 +15,16 @@ import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.content.Intent;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class CatalogoActivity extends AppCompatActivity {
 
@@ -51,13 +56,64 @@ public class CatalogoActivity extends AppCompatActivity {
             }
         });
 
-        cargarTipos();
+        actualizarDesdeApi();
+    }
+
+    // Pide los productos a la API sin bloquear la pantalla (enqueue).
+    // Si llegan, se guardan en SQLite; si falla, se usa la copia guardada
+    private void actualizarDesdeApi() {
+        txtTotal.setText(R.string.actualizando_catalogo);
+
+        RetrofitClient.getApiService().obtenerProductos().enqueue(new Callback<List<Producto>>() {
+            @Override
+            public void onResponse(Call<List<Producto>> call, Response<List<Producto>> response) {
+                if (response.isSuccessful() && response.body() != null && !response.body().isEmpty()) {
+                    guardarProductos(response.body());
+                } else {
+                    // La API ha contestado, pero con error (por ejemplo 404) o sin productos
+                    Toast.makeText(CatalogoActivity.this,
+                            getString(R.string.error_api) + " (HTTP " + response.code() + ")",
+                            Toast.LENGTH_LONG).show();
+                    cargarTipos();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<Producto>> call, Throwable t) {
+                // No se ha podido llegar a la API (sin red, servidor apagado...)
+                Toast.makeText(CatalogoActivity.this, R.string.sin_conexion_api, Toast.LENGTH_LONG).show();
+                cargarTipos();
+            }
+        });
+    }
+
+    // Sustituye los productos de SQLite por los de la API (fuera de la pantalla) y recarga la lista
+    private void guardarProductos(List<Producto> productos) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            try {
+                // La API todavía no manda el tipo: los ponemos en "Otros"
+                for (Producto p : productos) {
+                    if (p.getTipo() == null) {
+                        p.setTipo(getString(R.string.tipo_otros));
+                    }
+                }
+                db.productoDao().borrarTodo();
+                db.productoDao().insertarTodos(productos);
+                runOnUiThread(() -> cargarTipos());
+            } catch (Exception e) {
+                // Por ejemplo, dos productos con el mismo código: seguimos con lo que haya guardado
+                runOnUiThread(() -> {
+                    Toast.makeText(this, R.string.error_api, Toast.LENGTH_LONG).show();
+                    cargarTipos();
+                });
+            }
+        });
     }
 
     // Rellena el desplegable con "Todos" y los tipos que hay en SQLite
     private void cargarTipos() {
         AppDatabase.databaseWriteExecutor.execute(() -> {
-            // Si la tabla está vacía, metemos los productos de prueba
+            // Si la tabla está vacía (nunca ha llegado nada de la API), metemos los de prueba
             DatosPrueba.cargarProductosSiFaltan(db);
 
             List<String> tipos = new ArrayList<>();
