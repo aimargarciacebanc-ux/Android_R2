@@ -23,7 +23,7 @@
 
     <ImageView
         android:id="@+id/imgMontana"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/medida_0dp"
         android:layout_height="wrap_content"
         android:contentDescription="@string/montana"
         android:src="@drawable/montana"
@@ -31,60 +31,60 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/toolbar"
         app:layout_constraintEnd_toStartOf="@+id/usuario"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="20dp"
-        android:layout_marginStart="20dp"/>
+        android:layout_marginTop="@dimen/medida_20dp"
+        android:layout_marginBottom="@dimen/medida_20dp"
+        android:layout_marginStart="@dimen/medida_20dp"/>
 
     <EditText
         android:id="@+id/usuario"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/medida_0dp"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        app:layout_constraintWidth_max="488dp"
+        android:minHeight="@dimen/medida_48dp"
+        app:layout_constraintWidth_max="@dimen/medida_488dp"
         android:hint="@string/hint_usuario"
         android:inputType="text"
         android:autofillHints="username"
         app:layout_constraintStart_toEndOf="@+id/imgMontana"
         app:layout_constraintTop_toBottomOf="@+id/toolbar"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="30dp"
-        android:layout_marginEnd="30dp"
-        android:layout_marginTop="50dp"/>
+        android:layout_marginStart="@dimen/medida_30dp"
+        android:layout_marginEnd="@dimen/medida_30dp"
+        android:layout_marginTop="@dimen/medida_50dp"/>
     <EditText
         android:id="@+id/contrasena"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/medida_0dp"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        app:layout_constraintWidth_max="488dp"
+        android:minHeight="@dimen/medida_48dp"
+        app:layout_constraintWidth_max="@dimen/medida_488dp"
         android:autofillHints="password"
         android:hint="@string/hint_contrasena"
         android:inputType="textPassword"
         app:layout_constraintStart_toEndOf="@+id/imgMontana"
         app:layout_constraintTop_toBottomOf="@+id/usuario"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginEnd="30dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="5dp"/>
+        android:layout_marginEnd="@dimen/medida_30dp"
+        android:layout_marginStart="@dimen/medida_30dp"
+        android:layout_marginTop="@dimen/medida_5dp"/>
     <EditText
         android:id="@+id/conf_contrasena"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/medida_0dp"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
+        android:minHeight="@dimen/medida_48dp"
         android:autofillHints="password"
         android:hint="@string/confirmar_contrasena"
         android:inputType="textPassword"
         app:layout_constraintStart_toEndOf="@+id/imgMontana"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/contrasena"
-        android:layout_marginEnd="30dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="5dp"/>
+        android:layout_marginEnd="@dimen/medida_30dp"
+        android:layout_marginStart="@dimen/medida_30dp"
+        android:layout_marginTop="@dimen/medida_5dp"/>
     <Button
         android:id="@+id/btnRegistrar"
         style="@style/BotonAzul"
-        android:layout_width="320dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="10dp"
+        android:layout_width="@dimen/medida_320dp"
+        android:layout_height="@dimen/medida_48dp"
+        android:layout_marginTop="@dimen/medida_10dp"
         android:text="@string/crear_cuenta"
         app:layout_constraintStart_toEndOf="@id/imgMontana"
         app:layout_constraintTop_toBottomOf="@+id/conf_contrasena"
@@ -92,14 +92,14 @@
     <TextView
         android:id="@+id/teVolverALogin"
         android:layout_width="wrap_content"
-        android:layout_height="0dp"
-        android:minHeight="48dp"
+        android:layout_height="@dimen/medida_0dp"
+        android:minHeight="@dimen/medida_48dp"
         android:textColor="@color/azul_barra"
-        android:padding="8dp"
+        android:padding="@dimen/medida_8dp"
         android:text="@string/ya_tienes_cuenta"
         android:gravity="center"
         app:layout_constraintTop_toBottomOf="@id/btnRegistrar"
         app:layout_constraintStart_toEndOf="@id/imgMontana"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="15dp"/>
+        android:layout_marginTop="@dimen/medida_15dp"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

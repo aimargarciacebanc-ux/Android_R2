@@ -133,4 +133,40 @@
     <string name="error_guardar_pedido">No se pudo guardar el pedido</string>
     <string name="error_leer_datos">No se pudieron leer los datos</string>
 
+
+    <string name="menu_agenda">Agenda</string>
+    <string name="menu_partners">Partners</string>
+    <string name="menu_pedidos">Pedidos</string>
+    <string name="menu_enviar">Enviar</string>
+    <string name="gestion_comercial">Gestión comercial</string>
+    <string name="otras_opciones">Otras opciones</string>
+    <string name="agenda_titulo">Agenda comercial</string>
+    <string name="agenda_fecha">Selecciona una fecha</string>
+    <string name="fecha_seleccionada">Fecha seleccionada: %1$s</string>
+    <string name="saludo_usuario">Hola, %1$s</string>
+    <string name="gestion_partners">Clientes / partners</string>
+    <string name="gestion_historial">Pedidos del día</string>
+    <string name="gestion_exportar">Enviar a delegación</string>
+    <string name="gestion_nombre">Nombre / razón social</string>
+    <string name="gestion_nif">NIF</string>
+    <string name="gestion_direccion">Dirección</string>
+    <string name="gestion_telefono">Teléfono</string>
+    <string name="gestion_email">Email</string>
+    <string name="guardar_partner">Guardar partner</string>
+    <string name="procesando">Procesando...</string>
+    <string name="gestion_error">Error: %1$s</string>
+    <string name="gestion_validacion">Completa todos los campos con un email válido.</string>
+    <string name="gestion_guardado">Partner guardado: %1$d</string>
+    <string name="gestion_total_partners">Partners guardados: %1$d</string>
+    <string name="gestion_error_lectura">Error de lectura: %1$s</string>
+    <string name="gestion_consultar">Consultar pedidos del día</string>
+    <string name="gestion_total_pedidos">Pedidos de hoy: %1$d</string>
+    <string name="gestion_linea_pedido">Pedido %1$d | Partner %2$d | %3$s</string>
+    <string name="gestion_instrucciones">Genera dos JSON: nuevos partners pendientes y todos los pedidos del día con sus detalles. Selecciona una carpeta de destino.</string>
+    <string name="gestion_pendientes">Consultar datos pendientes</string>
+    <string name="gestion_nuevos">Nuevos partners: %1$d</string>
+    <string name="gestion_json">Exportar JSON</string>
+    <string name="gestion_sin_selector">No hay selector de carpetas disponible.</string>
+    <string name="cantidad_inicial">0</string>
+    <string name="importe_inicial">0.00 €</string>
 </resources>

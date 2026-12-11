@@ -27,63 +27,67 @@ public class GestionActivity extends AppCompatActivity {
         ScrollView scroll = new ScrollView(this);
         panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        int margen = (int)(16 * getResources().getDisplayMetrics().density);
+        int margen = getResources().getDimensionPixelSize(R.dimen.margen_normal);
         panel.setPadding(margen, margen, margen, margen);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(androidx.core.content.ContextCompat.getColor(this, R.color.fondo_gris));
         scroll.addView(panel);
         setContentView(scroll);
-        TextView titulo = texto("partners".equals(modo) ? "Clientes / partners" : "historial".equals(modo) ? "Pedidos del día" : "Enviar a delegación");
-        titulo.setTextSize(24);
+        TextView titulo = texto("partners".equals(modo) ? getString(R.string.gestion_partners) : "historial".equals(modo) ? getString(R.string.gestion_historial) : getString(R.string.gestion_exportar));
+        titulo.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.texto_titulo));
+        titulo.setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.texto_oscuro));
+        titulo.setTypeface(null, android.graphics.Typeface.BOLD);
         estado = texto("");
         if ("partners".equals(modo)) pantallaPartners();
         else if ("historial".equals(modo)) pantallaHistorial();
         else if ("exportar".equals(modo)) pantallaExportar();
         else { finish(); return; }
-        boton("Volver", v -> finish());
+        boton(getString(R.string.volver), v -> finish());
     }
     private TextView texto(String s) { TextView t = new TextView(this); t.setText(s); panel.addView(t); return t; }
-    private EditText campo(String hint, int tipo) { EditText e = new EditText(this); e.setHint(hint); e.setInputType(tipo); panel.addView(e); return e; }
-    private Button boton(String s, View.OnClickListener l) { Button b = new Button(this); b.setText(s); b.setOnClickListener(l); panel.addView(b); return b; }
+    private EditText campo(String hint, int tipo) { EditText e = new EditText(this); e.setHint(hint); e.setInputType(tipo); e.setSingleLine(true); panel.addView(e); return e; }
+    private Button boton(String s, View.OnClickListener l) { androidx.appcompat.widget.AppCompatButton b = new androidx.appcompat.widget.AppCompatButton(this); b.setBackgroundResource(R.drawable.fondo_boton); b.setSupportBackgroundTintList(null); b.setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.blanco)); b.setAllCaps(false); b.setText(s); b.setOnClickListener(l); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.topMargin = getResources().getDimensionPixelSize(R.dimen.margen_pequeno); b.setMinHeight(getResources().getDimensionPixelSize(R.dimen.altura_boton)); panel.addView(b, lp); return b; }
     private String valor(EditText e) { return e.getText().toString().trim(); }
     private void mensaje(String s) { estado.setText(s); }
     private interface Tarea { String ejecutar() throws Exception; }
     private void ejecutar(Tarea tarea, Runnable alTerminar) {
         if (ocupado) return;
         ocupado = true;
-        mensaje("Procesando...");
+        mensaje(getString(R.string.procesando));
         HILO.execute(() -> {
             try {
                 String resultado = tarea.ejecutar();
                 runOnUiThread(() -> { ocupado = false; if (isFinishing() || isDestroyed()) return; if (alTerminar != null) alTerminar.run(); mensaje(resultado); });
             } catch (Exception e) {
-                runOnUiThread(() -> { ocupado = false; if (!isFinishing() && !isDestroyed()) mensaje("Error: " + e.getMessage()); });
+                runOnUiThread(() -> { ocupado = false; if (!isFinishing() && !isDestroyed()) mensaje(getString(R.string.gestion_error, e.getMessage())); });
             }
         });
     }
     private void pantallaPartners() {
-        EditText nombre = campo("Nombre / razón social", 1), nif = campo("NIF", 1), direccion = campo("Dirección", 1), telefono = campo("Teléfono", 3), email = campo("Email", 33);
+        EditText nombre = campo(getString(R.string.gestion_nombre), 1), nif = campo(getString(R.string.gestion_nif), 1), direccion = campo(getString(R.string.gestion_direccion), 1), telefono = campo(getString(R.string.gestion_telefono), 3), email = campo(getString(R.string.gestion_email), 33);
         TextView listado = texto("");
-        boton("Guardar partner", v -> {
+        boton(getString(R.string.guardar_partner), v -> {
             Partner p = new Partner(); p.nombre = valor(nombre); p.nif = valor(nif); p.direccion = valor(direccion); p.telefono = valor(telefono); p.email = valor(email);
-            if (p.nombre.isEmpty() || p.nif.isEmpty() || p.direccion.isEmpty() || p.telefono.isEmpty() || !android.util.Patterns.EMAIL_ADDRESS.matcher(p.email).matches()) { mensaje("Completa todos los campos con un email válido."); return; }
+            if (p.nombre.isEmpty() || p.nif.isEmpty() || p.direccion.isEmpty() || p.telefono.isEmpty() || !android.util.Patterns.EMAIL_ADDRESS.matcher(p.email).matches()) { mensaje(getString(R.string.gestion_validacion)); return; }
             p.fechaAlta = LocalDate.now().toString();
-            ejecutar(() -> "Partner guardado: " + db.gestionDao().insertarPartner(p), () -> { for (EditText e : new EditText[]{nombre,nif,direccion,telefono,email}) e.setText(""); cargarPartners(listado); });
+            ejecutar(() -> getString(R.string.gestion_guardado, db.gestionDao().insertarPartner(p)), () -> { for (EditText e : new EditText[]{nombre,nif,direccion,telefono,email}) e.setText(""); cargarPartners(listado); });
         });
         cargarPartners(listado);
     }
     private void cargarPartners(TextView listado) {
         HILO.execute(() -> {
-            try { List<Partner> datos = db.gestionDao().partners(); StringBuilder b = new StringBuilder("Partners guardados: " + datos.size()); for (Partner p : datos) b.append("\n").append(p); runOnUiThread(() -> listado.setText(b.toString())); }
-            catch (Exception e) { runOnUiThread(() -> mensaje("Error de lectura: " + e.getMessage())); }
+            try { List<Partner> datos = db.gestionDao().partners(); StringBuilder b = new StringBuilder(getString(R.string.gestion_total_partners, datos.size())); for (Partner p : datos) b.append("\n").append(p); runOnUiThread(() -> listado.setText(b.toString())); }
+            catch (Exception e) { runOnUiThread(() -> mensaje(getString(R.string.gestion_error_lectura, e.getMessage()))); }
         });
     }
     private void pantallaHistorial() {
-        boton("Consultar pedidos del día", v -> consultarPedidos());
+        boton(getString(R.string.gestion_consultar), v -> consultarPedidos());
         consultarPedidos();
     }
     private void consultarPedidos() {
         ejecutar(() -> {
             List<Pedido> datos = db.gestionDao().pedidosDelDia(LocalDate.now().toString());
-            StringBuilder b = new StringBuilder("Pedidos de hoy: " + datos.size());
+            StringBuilder b = new StringBuilder(getString(R.string.gestion_total_pedidos, datos.size()));
             for (Pedido p : datos) {
                 b.append("\nPedido ").append(p.id).append(" | Partner ").append(p.partnerId)
                     .append(" | ").append(String.format(java.util.Locale.getDefault(), "%.2f €", p.totalCentimos / 100.0));
@@ -94,9 +98,9 @@ public class GestionActivity extends AppCompatActivity {
         }, null);
     }
     private void pantallaExportar() {
-        texto("Genera dos JSON: nuevos partners pendientes y todos los pedidos del día con sus detalles. Selecciona una carpeta de destino.");
-        boton("Consultar datos pendientes", v -> ejecutar(() -> "Nuevos partners: " + db.gestionDao().nuevosPartners().size() + "\nPedidos de hoy: " + db.gestionDao().pedidosDelDia(LocalDate.now().toString()).size(), null));
-        boton("Exportar JSON", v -> { if (!ocupado) { try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), 100); } catch (Exception e) { mensaje("No hay selector de carpetas disponible."); } } });
+        texto(getString(R.string.gestion_instrucciones));
+        boton(getString(R.string.gestion_pendientes), v -> ejecutar(() -> getString(R.string.gestion_nuevos, db.gestionDao().nuevosPartners().size()) + "\n" + getString(R.string.gestion_total_pedidos, db.gestionDao().pedidosDelDia(LocalDate.now().toString()).size()), null));
+        boton(getString(R.string.gestion_json), v -> { if (!ocupado) { try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), 100); } catch (Exception e) { mensaje(getString(R.string.gestion_sin_selector)); } } });
     }
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode,resultCode,data);

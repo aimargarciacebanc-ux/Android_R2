@@ -3,11 +3,11 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:padding="12dp"
+    android:padding="@dimen/medida_12dp"
     android:gravity="center_vertical">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="@dimen/medida_0dp"
         android:layout_weight="1"
         android:layout_height="wrap_content"
         android:orientation="vertical">
@@ -16,36 +16,36 @@
             android:id="@+id/txtNombre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="16sp"
+            android:textSize="@dimen/medida_16sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/txtPrecio"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="14sp" />
+            android:textSize="@dimen/medida_14sp" />
     </LinearLayout>
 
     <ImageButton
         android:id="@+id/btnMenos"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="@dimen/medida_40dp"
+        android:layout_height="@dimen/medida_40dp"
         android:src="@android:drawable/ic_media_previous"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/restar_cantidad" />
 
     <TextView
         android:id="@+id/txtCantidad"
-        android:layout_width="32dp"
+        android:layout_width="@dimen/medida_32dp"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="0"
-        android:textSize="16sp" />
+        android:text="@string/cantidad_inicial"
+        android:textSize="@dimen/medida_16sp" />
 
     <ImageButton
         android:id="@+id/btnMas"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="@dimen/medida_40dp"
+        android:layout_height="@dimen/medida_40dp"
         android:src="@android:drawable/ic_input_add"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/sumar_cantidad" />

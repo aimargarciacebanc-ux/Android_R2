@@ -9,23 +9,23 @@
     <TextView
         style="@style/BarraSuperior"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="@dimen/medida_56dp"
         android:text="@string/acerca_de" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/medida_0dp"
         android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="@dimen/medida_24dp">
 
             <ImageView
                 android:layout_width="match_parent"
-                android:layout_height="100dp"
+                android:layout_height="@dimen/medida_100dp"
                 android:src="@drawable/montana"
                 android:contentDescription="@string/montana"
                 android:scaleType="fitCenter" />
@@ -36,79 +36,79 @@
                 android:gravity="center"
                 android:text="@string/app_name"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="24sp"
+                android:textSize="@dimen/medida_24sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/medida_12dp"
                 android:text="@string/contenido_acerca_de"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="16sp" />
+                android:textSize="@dimen/medida_16sp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/medida_16dp"
                 android:text="@string/delegacion_empresa"
                 android:textColor="@color/texto_oscuro"
                 android:textStyle="bold"
-                android:textSize="18sp" />
+                android:textSize="@dimen/medida_18sp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/medida_8dp"
                 android:text="@string/direccion_empresa"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="16sp" />
+                android:textSize="@dimen/medida_16sp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/medida_8dp"
                 android:text="@string/telefono_empresa"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="16sp" />
+                android:textSize="@dimen/medida_16sp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/medida_8dp"
                 android:text="@string/email_empresa"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="16sp" />
+                android:textSize="@dimen/medida_16sp" />
 
             <Button
                 style="@style/BotonAzul"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/medida_52dp"
+                android:layout_marginTop="@dimen/medida_8dp"
                 android:onClick="llamar"
                 android:text="@string/llamar_empresa" />
 
             <Button
                 style="@style/BotonAzul"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/medida_52dp"
+                android:layout_marginTop="@dimen/medida_8dp"
                 android:onClick="enviarCorreo"
                 android:text="@string/correo_empresa" />
 
             <Button
                 style="@style/BotonAzul"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/medida_52dp"
+                android:layout_marginTop="@dimen/medida_8dp"
                 android:onClick="abrirMapa"
                 android:text="@string/mapa_empresa" />
 
             <Button
                 style="@style/BotonAzul"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/medida_52dp"
+                android:layout_marginTop="@dimen/medida_8dp"
                 android:onClick="volver"
                 android:text="@string/volver" />
 

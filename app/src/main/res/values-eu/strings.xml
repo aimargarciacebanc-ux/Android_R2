@@ -130,4 +130,15 @@
     <string name="error_guardar_pedido">Ezin izan da eskaera gorde</string>
     <string name="error_leer_datos">Ezin izan dira datuak irakurri</string>
 
+
+    <string name="menu_agenda">Agenda</string>
+    <string name="menu_partners">Bazkideak</string>
+    <string name="menu_pedidos">Eskaerak</string>
+    <string name="menu_enviar">Bidali</string>
+    <string name="gestion_comercial">Merkataritza kudeaketa</string>
+    <string name="otras_opciones">Beste aukerak</string>
+    <string name="agenda_titulo">Merkataritza agenda</string>
+    <string name="agenda_fecha">Hautatu data</string>
+    <string name="fecha_seleccionada">Hautatutako data: %1$s</string>
+    <string name="saludo_usuario">Kaixo, %1$s</string>
 </resources>

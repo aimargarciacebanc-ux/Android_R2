@@ -22,10 +22,12 @@ public class MenuActivity extends AppCompatActivity {
 
         // Ponemos el nombre del usuario en la barra de arriba
         TextView titulo = (TextView) findViewById(R.id.titulo);
-        titulo.setText(getString(R.string.hola) + " " + usuario);
+        titulo.setText(getString(R.string.saludo_usuario, usuario));
 
         // El cliente solo ve "Productos y stock", así que ocultamos el resto
         if ("cliente".equals(rol)) {
+            findViewById(R.id.agenda).setVisibility(View.GONE);
+            findViewById(R.id.titulo_gestion).setVisibility(View.GONE);
             findViewById(R.id.clientes).setVisibility(View.GONE);
             findViewById(R.id.exportar_datos).setVisibility(View.GONE);
             findViewById(R.id.historial_pedidos).setVisibility(View.GONE);
@@ -44,6 +46,9 @@ public class MenuActivity extends AppCompatActivity {
         // El tag del botón (android:tag en el layout) dice qué sección es
         i.putExtra("seccion", (String) boton.getTag());
         startActivity(i);
+    }
+    public void abrirAgenda(View view) {
+        startActivity(new Intent(this, AgendaActivity.class));
     }
     public void abrirGestion(View view) {
         Intent i = new Intent(this, GestionActivity.class);

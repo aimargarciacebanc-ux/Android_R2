@@ -3,15 +3,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/medida_16dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/resumen_pedido"
-        android:textSize="20sp"
+        android:textSize="@dimen/medida_20sp"
         android:textStyle="bold"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginBottom="@dimen/medida_12dp" />
 
     <TextView
         android:id="@+id/txtNumeroPedido"
@@ -32,42 +32,42 @@
         android:id="@+id/txtPartner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginBottom="@dimen/medida_12dp" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/detalle_articulos"
         android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        android:layout_marginBottom="@dimen/medida_4dp" />
 
     <ListView
         android:id="@+id/listaResumen"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/medida_0dp"
         android:layout_weight="1" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp"
+        android:padding="@dimen/medida_12dp"
         android:background="#F0F0F0">
 
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="@dimen/medida_0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:text="@string/importe_total"
-            android:textSize="18sp"
+            android:textSize="@dimen/medida_18sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/txtImporteTotal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="0.00 €"
-            android:textSize="18sp"
+            android:text="@string/importe_inicial"
+            android:textSize="@dimen/medida_18sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -75,7 +75,7 @@
         android:id="@+id/btnConfirmarDefinitivo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/medida_8dp"
         android:text="@string/confirmar_pedido" />
 
     <Button

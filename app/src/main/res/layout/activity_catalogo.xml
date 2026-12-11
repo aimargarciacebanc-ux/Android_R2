@@ -12,7 +12,7 @@
     <TextView
         style="@style/BarraSuperior"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="@dimen/medida_56dp"
         android:text="@string/catalogo" />
 
     <!-- Desplegable para elegir el tipo de artículo -->
@@ -20,18 +20,18 @@
         android:id="@+id/spinnerTipos"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="16dp" />
+        android:layout_marginStart="@dimen/medida_16dp"
+        android:layout_marginTop="@dimen/medida_8dp"
+        android:layout_marginEnd="@dimen/medida_16dp" />
 
     <!-- Número de productos -->
     <TextView
         android:id="@+id/txtTotal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
+        android:padding="@dimen/medida_16dp"
         android:textColor="@color/texto_oscuro"
-        android:textSize="16sp" />
+        android:textSize="@dimen/medida_16sp" />
 
     <!-- Lista de productos -->
     <ListView

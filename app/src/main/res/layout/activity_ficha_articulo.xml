@@ -11,7 +11,7 @@
         android:id="@+id/txtNombre"
         style="@style/BarraSuperior"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="@dimen/medida_56dp"
         android:text="@string/ficha_articulo" />
 
     <ScrollView
@@ -22,14 +22,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/medida_16dp">
 
             <!-- Imagen del artículo -->
             <ImageView
                 android:id="@+id/imgArticulo"
                 android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:layout_marginBottom="16dp"
+                android:layout_height="@dimen/medida_180dp"
+                android:layout_marginBottom="@dimen/medida_16dp"
                 android:contentDescription="@string/imagen_articulo"
                 android:scaleType="fitCenter"
                 android:src="@android:drawable/ic_menu_gallery" />
@@ -39,41 +39,41 @@
                 android:id="@+id/txtCodigo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/medida_8dp"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="16sp" />
+                android:textSize="@dimen/medida_16sp" />
 
             <TextView
                 android:id="@+id/txtTipo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/medida_8dp"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="16sp" />
+                android:textSize="@dimen/medida_16sp" />
 
             <TextView
                 android:id="@+id/txtPrecio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/medida_8dp"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="20sp"
+                android:textSize="@dimen/medida_20sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/txtExistencias"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
+                android:layout_marginBottom="@dimen/medida_24dp"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="16sp" />
+                android:textSize="@dimen/medida_16sp" />
 
             <!-- Vuelve al catálogo -->
             <Button
                 android:id="@+id/btnVolver"
                 style="@style/BotonAzul"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="@dimen/medida_52dp"
                 android:text="@string/volver" />
 
         </LinearLayout>
