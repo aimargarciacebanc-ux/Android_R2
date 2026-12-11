@@ -14,30 +14,32 @@ import java.util.UUID;
 
 public final class ExportadorJSON {
     private ExportadorJSON() {}
-    public static String exportar(Context context, AppDatabase db, Uri carpeta) throws Exception {
+
+    // Antes devolvía solo un String; ahora también las rutas de los 2 ficheros creados,
+    // para poder adjuntarlos a un email automáticamente.
+    public static ResultadoExportacion exportar(Context context, AppDatabase db, Uri carpeta) throws Exception {
         GestionDao dao = db.gestionDao();
         String fecha = LocalDate.now().toString();
         JSONArray partners = new JSONArray(), pedidos = new JSONArray();
         List<Long> ids = new ArrayList<>();
-        // Una lectura coherente de cabeceras y líneas.
         db.beginTransaction();
         try {
             for (Partner p : dao.nuevosPartners()) {
                 partners.put(new JSONObject().put("id_partner", p.id).put("nombre", p.nombre)
-                    .put("nif", p.nif).put("direccion", p.direccion).put("telefono", p.telefono)
-                    .put("email", p.email).put("fecha_alta", p.fechaAlta));
+                        .put("nif", p.nif).put("direccion", p.direccion).put("telefono", p.telefono)
+                        .put("email", p.email).put("fecha_alta", p.fechaAlta));
                 ids.add(p.id);
             }
             for (Pedido p : dao.pedidosDelDia(fecha)) {
                 JSONArray lineas = new JSONArray();
                 for (DetallePedido d : dao.detalles(p.id)) {
                     lineas.put(new JSONObject().put("id_detalle", d.id).put("codigo_producto", d.codigoProducto)
-                        .put("nombre_producto", d.nombreProducto).put("cantidad", d.cantidad)
-                        .put("precio_unitario", d.precioCentimos / 100.0)
-                        .put("subtotal", d.precioCentimos * (long)d.cantidad / 100.0));
+                            .put("nombre_producto", d.nombreProducto).put("cantidad", d.cantidad)
+                            .put("precio_unitario", d.precioCentimos / 100.0)
+                            .put("subtotal", d.precioCentimos * (long)d.cantidad / 100.0));
                 }
                 pedidos.put(new JSONObject().put("id_pedido", p.id).put("id_partner", p.partnerId)
-                    .put("fecha", p.fecha).put("total", p.totalCentimos / 100.0).put("detalle", lineas));
+                        .put("fecha", p.fecha).put("total", p.totalCentimos / 100.0).put("detalle", lineas));
             }
             db.setTransactionSuccessful();
         } finally { db.endTransaction(); }
@@ -53,8 +55,10 @@ public final class ExportadorJSON {
         } catch (Exception e) {
             borrar(context, a); borrar(context, b); throw e;
         }
-        return partners.length() + " partners y " + pedidos.length() + " pedidos exportados.\nArchivos: partners_" + sufijo + " y pedidos_" + sufijo;
+        String mensaje = partners.length() + " partners y " + pedidos.length() + " pedidos exportados.\nArchivos: partners_" + sufijo + " y pedidos_" + sufijo;
+        return new ResultadoExportacion(mensaje, a, b);
     }
+
     private static Uri crear(Context c, Uri raiz, String nombre) throws Exception {
         Uri uri = DocumentsContract.createDocument(c.getContentResolver(), raiz, "application/json", nombre);
         if (uri == null) throw new java.io.IOException("No se pudo crear " + nombre);

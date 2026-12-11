@@ -90,7 +90,7 @@ public class GestionActivity extends AppCompatActivity {
             StringBuilder b = new StringBuilder(getString(R.string.gestion_total_pedidos, datos.size()));
             for (Pedido p : datos) {
                 b.append("\nPedido ").append(p.id).append(" | Partner ").append(p.partnerId)
-                    .append(" | ").append(String.format(java.util.Locale.getDefault(), "%.2f €", p.totalCentimos / 100.0));
+                        .append(" | ").append(String.format(java.util.Locale.getDefault(), "%.2f €", p.totalCentimos / 100.0));
                 for (DetallePedido d : db.gestionDao().detalles(p.id))
                     b.append("\n  ").append(d.nombreProducto).append(" x ").append(d.cantidad);
             }
@@ -104,6 +104,6 @@ public class GestionActivity extends AppCompatActivity {
     }
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode,resultCode,data);
-        if (requestCode == 100 && resultCode == Activity.RESULT_OK && data != null && data.getData() != null) { Uri uri = data.getData(); ejecutar(() -> ExportadorJSON.exportar(getApplicationContext(),db,uri),null); }
+        if (requestCode == 100 && resultCode == Activity.RESULT_OK && data != null && data.getData() != null) { Uri uri = data.getData(); ejecutar(() -> ExportadorJSON.exportar(getApplicationContext(),db,uri).mensaje,null); }
     }
 }

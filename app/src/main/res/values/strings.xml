@@ -1,4 +1,3 @@
-
 <resources>
     <string name="app_name">DecaSport</string>
 
@@ -126,6 +125,13 @@
     <string name="partner_valor_prueba">Cliente genérico</string>
     <string name="detalle_articulos">Detalle de artículos</string>
     <string name="importe_total">Importe total:</string>
+
+    <!-- Envío automático del pedido por email -->
+    <string name="selecciona_carpeta_una_vez">Elige una carpeta: no se volverá a pedir</string>
+    <string name="generando_envio">Generando el pedido para enviarlo…</string>
+    <string name="error_exportacion">No se pudo generar el pedido: %1$s</string>
+    <string name="asunto_pedido">Nuevo pedido %1$s</string>
+    <string name="enviar_pedido_email">Enviar pedido por email</string>
 
     <!-- Persistencia SQLite y exportación JSON -->
     <string name="seleccionar_partner">Seleccionar partner</string>

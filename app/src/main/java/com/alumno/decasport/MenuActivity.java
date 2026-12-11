@@ -24,14 +24,14 @@ public class MenuActivity extends AppCompatActivity {
         TextView titulo = (TextView) findViewById(R.id.titulo);
         titulo.setText(getString(R.string.saludo_usuario, usuario));
 
-        // El cliente solo ve "Productos y stock", así que ocultamos el resto
+        // El cliente ve "Productos y stock" y "Ventas y pedidos" (para poder comprar);
+        // el resto son tareas internas de gestión comercial, así que se ocultan para el cliente
         if ("cliente".equals(rol)) {
             findViewById(R.id.agenda).setVisibility(View.GONE);
             findViewById(R.id.titulo_gestion).setVisibility(View.GONE);
             findViewById(R.id.clientes).setVisibility(View.GONE);
             findViewById(R.id.exportar_datos).setVisibility(View.GONE);
             findViewById(R.id.historial_pedidos).setVisibility(View.GONE);
-            findViewById(R.id.ventas).setVisibility(View.GONE);
             findViewById(R.id.albaranes).setVisibility(View.GONE);
             findViewById(R.id.facturas).setVisibility(View.GONE);
             findViewById(R.id.almacenes).setVisibility(View.GONE);
