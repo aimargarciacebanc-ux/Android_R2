@@ -16,17 +16,21 @@ public class MenuActivity extends AppCompatActivity {
         setContentView(R.layout.activity_menu);
 
         // Recogemos el nombre y el rol que nos manda el login
-        Bundle extras = getIntent().getExtras();
-        String usuario = extras.getString("usuario");
-        String rol = extras.getString("rol");
+        String usuario = getIntent().getStringExtra("usuario");
+        String rol = getIntent().getStringExtra("rol");
+        if (usuario == null || rol == null) { cerrarSesion(null); return; }
 
         // Ponemos el nombre del usuario en la barra de arriba
         TextView titulo = (TextView) findViewById(R.id.titulo);
-        titulo.setText(getString(R.string.hola) + " " + usuario);
+        titulo.setText(getString(R.string.saludo_usuario, usuario));
 
         // El cliente solo ve "Productos y stock", así que ocultamos el resto
-        if (rol.equals("cliente")) {
+        if ("cliente".equals(rol)) {
+            findViewById(R.id.agenda).setVisibility(View.GONE);
+            findViewById(R.id.titulo_gestion).setVisibility(View.GONE);
             findViewById(R.id.clientes).setVisibility(View.GONE);
+            findViewById(R.id.exportar_datos).setVisibility(View.GONE);
+            findViewById(R.id.historial_pedidos).setVisibility(View.GONE);
             findViewById(R.id.ventas).setVisibility(View.GONE);
             findViewById(R.id.albaranes).setVisibility(View.GONE);
             findViewById(R.id.facturas).setVisibility(View.GONE);
@@ -43,19 +47,22 @@ public class MenuActivity extends AppCompatActivity {
         i.putExtra("seccion", (String) boton.getTag());
         startActivity(i);
     }
-
+    public void abrirAgenda(View view) {
+        startActivity(new Intent(this, AgendaActivity.class));
+    }
+    public void abrirGestion(View view) {
+        Intent i = new Intent(this, GestionActivity.class);
+        i.putExtra("modo", (String) view.getTag());
+        startActivity(i);
+    }
+    public void abrirSeleccionArticulos(View view) {
+        startActivity(new Intent(this, SeleccionArticulosActivity.class));
+    }
     // Abre el catálogo de productos
     public void abrirCatalogo(View view) {
         Intent i = new Intent(this, CatalogoActivity.class);
         startActivity(i);
     }
-
-    // Abre la selección de artículos y cálculo del pedido
-    public void abrirSeleccionArticulos(View view) {
-        Intent i = new Intent(this, SeleccionArticulosActivity.class);
-        startActivity(i);
-    }
-
     // Abre la ventana "Acerca de"
     public void lanzarAcercaDe(View view) {
         Intent i = new Intent(this, AcercaDeActivity.class);

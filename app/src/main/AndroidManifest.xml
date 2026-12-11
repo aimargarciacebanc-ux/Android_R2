@@ -17,6 +17,7 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".AgendaActivity" android:exported="false" />
         <activity android:name=".MenuActivity" android:exported="false"/>
         <activity android:name=".RegistroActivity" android:exported="false"/>
         <activity android:name=".ComingSoonActivity" android:exported="false" />
@@ -24,6 +25,7 @@
         <activity android:name=".CatalogoActivity" android:exported="false" />
         <activity android:name=".FichaArticuloActivity" android:exported="false" />
         <activity android:name=".SeleccionArticulosActivity" android:exported="false" />
+        <activity android:name=".GestionActivity" android:exported="false" />
         <activity android:name=".ResumenPedidoActivity" android:exported="false" />
     </application>
 

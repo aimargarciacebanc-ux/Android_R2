@@ -11,25 +11,25 @@
         android:id="@+id/titulo"
         style="@style/BarraSuperior"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="@dimen/medida_56dp"
         android:text="@string/app_name" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="@dimen/medida_16dp">
 
         <!-- Columna izquierda: imagen y botón Volver -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/medida_0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <ImageView
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
+                android:layout_height="@dimen/medida_0dp"
                 android:layout_weight="1"
                 android:contentDescription="@string/coming_soon"
                 android:src="@drawable/coming_soon" />
@@ -37,16 +37,16 @@
             <Button
                 style="@style/BotonAzul"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="@dimen/medida_48dp"
                 android:onClick="volver"
                 android:text="@string/volver" />
         </LinearLayout>
 
         <!-- Columna derecha: lista y desplegable -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/medida_0dp"
             android:layout_height="match_parent"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="@dimen/medida_16dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -55,13 +55,13 @@
                 android:layout_height="wrap_content"
                 android:text="@string/proximamente_podras"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="16sp"
+                android:textSize="@dimen/medida_16sp"
                 android:textStyle="bold" />
 
             <ListView
                 android:id="@+id/lista"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
+                android:layout_height="@dimen/medida_0dp"
                 android:layout_weight="1" />
 
             <TextView
@@ -69,13 +69,13 @@
                 android:layout_height="wrap_content"
                 android:text="@string/como_avisar"
                 android:textColor="@color/texto_oscuro"
-                android:textSize="16sp"
+                android:textSize="@dimen/medida_16sp"
                 android:textStyle="bold" />
 
             <Spinner
                 android:id="@+id/spinner"
                 android:layout_width="match_parent"
-                android:layout_height="48dp" />
+                android:layout_height="@dimen/medida_48dp" />
 
             <TextView
                 android:id="@+id/aviso"

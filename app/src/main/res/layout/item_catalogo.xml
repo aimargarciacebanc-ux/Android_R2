@@ -5,21 +5,21 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="12dp">
+    android:padding="@dimen/medida_12dp">
 
     <!-- Foto del artículo -->
     <ImageView
         android:id="@+id/imgFila"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
-        android:layout_marginEnd="12dp"
+        android:layout_width="@dimen/medida_64dp"
+        android:layout_height="@dimen/medida_64dp"
+        android:layout_marginEnd="@dimen/medida_12dp"
         android:contentDescription="@string/imagen_articulo"
         android:scaleType="centerCrop"
         android:src="@android:drawable/ic_menu_gallery" />
 
     <!-- Nombre y, debajo, precio y stock -->
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="@dimen/medida_0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical">
@@ -29,7 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="@color/texto_oscuro"
-            android:textSize="16sp"
+            android:textSize="@dimen/medida_16sp"
             android:textStyle="bold" />
 
         <TextView
@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="@color/texto_oscuro"
-            android:textSize="14sp" />
+            android:textSize="@dimen/medida_14sp" />
     </LinearLayout>
 
 </LinearLayout>

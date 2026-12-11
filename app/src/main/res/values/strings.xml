@@ -1,3 +1,4 @@
+
 <resources>
     <string name="app_name">DecaSport</string>
 
@@ -14,7 +15,7 @@
     <string name="error_campos_vacios">Rellena todos los campos</string>
     <string name="error_credenciales">Usuario o contraseña incorrectos</string>
     <string name="error_login">Ha habido un error al iniciar sesión</string>
-    <string name="ya_tienes_cuenta">¿Ya tienes cuenta? Inicia Sesión</string>
+    <string name="ya_tienes_cuenta">¿Ya tienes cuenta?</string>
 
     <!-- Menú -->
     <string name="hola">Hola,</string>
@@ -25,6 +26,8 @@
     <string name="menu_facturas">Facturas</string>
     <string name="menu_almacenes">Almacenes</string>
     <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="menu_exportar">Enviar a delegación</string>
+    <string name="menu_historial">Pedidos del día</string>
 
     <!-- Coming soon -->
     <string name="coming_soon">Coming soon</string>
@@ -33,39 +36,44 @@
     <string name="como_avisar">¿Cómo quieres que te avisemos cuando esté listo?</string>
     <string name="te_avisaremos">Te avisaremos por:</string>
 
-    <!-- Desplegable (Spinner) de la pantalla Coming soon -->
+    <!-- Desplegable de la pantalla Coming soon -->
     <string-array name="formas_aviso">
         <item>Correo electrónico</item>
         <item>SMS</item>
         <item>Notificación</item>
     </string-array>
 
-    <!-- Listas (ListView) de cada sección de la pantalla Coming soon -->
+    <!-- Listas de cada sección -->
     <string-array name="lista_clientes">
         <item>Ver la lista de clientes</item>
         <item>Añadir clientes nuevos</item>
         <item>Buscar un cliente</item>
     </string-array>
+
     <string-array name="lista_productos">
         <item>Ver el catálogo de productos</item>
         <item>Consultar el stock</item>
         <item>Añadir productos nuevos</item>
     </string-array>
+
     <string-array name="lista_ventas">
         <item>Registrar una venta</item>
         <item>Ver los pedidos</item>
         <item>Consultar el historial de ventas</item>
     </string-array>
+
     <string-array name="lista_albaranes">
         <item>Crear albaranes</item>
         <item>Ver los albaranes de entrega</item>
         <item>Imprimir albaranes</item>
     </string-array>
+
     <string-array name="lista_facturas">
         <item>Crear facturas</item>
         <item>Ver las facturas emitidas</item>
         <item>Enviar facturas por correo</item>
     </string-array>
+
     <string-array name="lista_almacenes">
         <item>Ver los almacenes</item>
         <item>Consultar el stock de cada almacén</item>
@@ -76,21 +84,20 @@
     <string name="acerca_de">Acerca de</string>
     <string name="contenido_acerca_de">DecaSport es una aplicación para gestionar una tienda de deportes. Ha sido desarrollada como ejercicio del curso de Android.</string>
 
-    <!-- Acerca de: datos de contacto de la empresa -->
+    <!-- Datos corporativos -->
     <string name="telefono_empresa" translatable="false">943000000</string>
     <string name="email_empresa" translatable="false">decasportandroide@gmail.com</string>
     <string name="direccion_empresa" translatable="false">Donostia / San Sebastián, Gipuzkoa, España</string>
-    <string name="error_app_externa">No se ha podido abrir la aplicación</string>
-    <string name="delegacion_empresa">Delegación central</string>
+    <string name="delegacion_empresa">Delegación de Gipuzkoa</string>
     <string name="llamar_empresa">Llamar</string>
     <string name="correo_empresa">Enviar correo</string>
     <string name="mapa_empresa">Ver en el mapa</string>
+    <string name="error_app_externa">No se ha podido abrir la aplicación</string>
 
     <!-- Catálogo -->
     <string name="catalogo">Catálogo</string>
     <string name="total_productos">Productos:</string>
     <string name="todos">Todos</string>
-
     <string name="ficha_articulo">Ficha del artículo</string>
     <string name="codigo">Código:</string>
     <string name="tipo">Tipo:</string>
@@ -101,10 +108,10 @@
 
     <!-- Selección de artículos y cálculo del pedido -->
     <string name="total_pedido">Total:</string>
-    <string name="confirmar_pedido">Confirmar Pedido</string>
+    <string name="confirmar_pedido">Confirmar pedido</string>
     <string name="sin_stock">No queda más stock</string>
     <string name="sin_productos_seleccionados">Selecciona al menos un artículo</string>
-    <string name="pedido_confirmado">Pedido confirmado</string>
+    <string name="pedido_confirmado">Pedido guardado correctamente</string>
     <string name="sumar_cantidad">Sumar</string>
     <string name="restar_cantidad">Restar</string>
     <string name="eliminar_linea">Eliminar línea</string>
@@ -120,8 +127,58 @@
     <string name="detalle_articulos">Detalle de artículos</string>
     <string name="importe_total">Importe total:</string>
 
+    <!-- Persistencia SQLite y exportación JSON -->
+    <string name="seleccionar_partner">Seleccionar partner</string>
+    <string name="sin_partners">Crea primero un partner en Clientes.</string>
+    <string name="sin_catalogo">Abre Productos y stock para cargar el catálogo.</string>
+    <string name="error_guardar_pedido">No se pudo guardar el pedido</string>
+    <string name="error_leer_datos">No se pudieron leer los datos</string>
+
+    <!-- Interfaz de usuario y navegación -->
+    <string name="menu_agenda">Agenda</string>
+    <string name="menu_partners">Partners</string>
+    <string name="menu_pedidos">Pedidos</string>
+    <string name="menu_enviar">Enviar</string>
+    <string name="gestion_comercial">Gestión comercial</string>
+    <string name="otras_opciones">Otras opciones</string>
+    <string name="agenda_titulo">Agenda comercial</string>
+    <string name="agenda_fecha">Selecciona una fecha</string>
+    <string name="fecha_seleccionada">Fecha seleccionada: %1$s</string>
+    <string name="saludo_usuario">Hola, %1$s</string>
+
+    <!-- Gestión de partners y pedidos -->
+    <string name="gestion_partners">Clientes / partners</string>
+    <string name="gestion_historial">Pedidos del día</string>
+    <string name="gestion_exportar">Enviar a delegación</string>
+    <string name="gestion_nombre">Nombre / razón social</string>
+    <string name="gestion_nif">NIF</string>
+    <string name="gestion_direccion">Dirección</string>
+    <string name="gestion_telefono">Teléfono</string>
+    <string name="gestion_email">Email</string>
+    <string name="guardar_partner">Guardar partner</string>
+    <string name="procesando">Procesando...</string>
+    <string name="gestion_error">Error: %1$s</string>
+    <string name="gestion_validacion">Completa todos los campos con un email válido.</string>
+    <string name="gestion_guardado">Partner guardado: %1$d</string>
+    <string name="gestion_total_partners">Partners guardados: %1$d</string>
+    <string name="gestion_error_lectura">Error de lectura: %1$s</string>
+    <string name="gestion_consultar">Consultar pedidos del día</string>
+    <string name="gestion_total_pedidos">Pedidos de hoy: %1$d</string>
+    <string name="gestion_linea_pedido">Pedido %1$d | Partner %2$d | %3$s</string>
+
+    <!-- Exportación de datos -->
+    <string name="gestion_instrucciones">Genera dos JSON: nuevos partners pendientes y todos los pedidos del día con sus detalles. Selecciona una carpeta de destino.</string>
+    <string name="gestion_pendientes">Consultar datos pendientes</string>
+    <string name="gestion_nuevos">Nuevos partners: %1$d</string>
+    <string name="gestion_json">Exportar JSON</string>
+    <string name="gestion_sin_selector">No hay selector de carpetas disponible.</string>
+    <string name="cantidad_inicial">0</string>
+    <string name="importe_inicial">0.00 €</string>
+
+    <!-- Conexión API y actualización del catálogo -->
     <string name="actualizando_catalogo">Actualizando catálogo…</string>
     <string name="sin_conexion_api">Sin conexión con la API: se muestra la copia guardada</string>
     <string name="error_api">La API no ha devuelto productos: se muestra la copia guardada</string>
     <string name="tipo_otros">Otros</string>
+
 </resources>

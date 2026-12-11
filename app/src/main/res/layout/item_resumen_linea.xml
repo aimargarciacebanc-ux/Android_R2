@@ -3,14 +3,14 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="@dimen/medida_8dp">
 
     <TextView
         android:id="@+id/txtNombre"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textStyle="bold"
-        android:textSize="15sp" />
+        android:textSize="@dimen/medida_15sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,35 +19,35 @@
 
         <TextView
             android:id="@+id/txtCodigo"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/medida_0dp"
             android:layout_weight="2"
             android:layout_height="wrap_content"
-            android:textSize="13sp" />
+            android:textSize="@dimen/medida_13sp" />
 
         <TextView
             android:id="@+id/txtCantidad"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/medida_0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:textSize="13sp" />
+            android:textSize="@dimen/medida_13sp" />
 
         <TextView
             android:id="@+id/txtPrecio"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/medida_0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:gravity="end"
-            android:textSize="13sp" />
+            android:textSize="@dimen/medida_13sp" />
 
         <TextView
             android:id="@+id/txtSubtotal"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/medida_0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:gravity="end"
             android:textStyle="bold"
-            android:textSize="13sp" />
+            android:textSize="@dimen/medida_13sp" />
     </LinearLayout>
 
 </LinearLayout>

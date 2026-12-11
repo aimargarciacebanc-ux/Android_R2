@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/fondo_gris">
+    <TextView style="@style/BarraSuperior" android:layout_width="match_parent" android:layout_height="@dimen/altura_barra" android:text="@string/agenda_titulo" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/margen_normal">
+            <TextView android:id="@+id/txtFecha" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/agenda_fecha" android:textColor="@color/texto_oscuro" android:textSize="@dimen/texto_normal" />
+            <CalendarView android:id="@+id/calendario" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/blanco" android:layout_marginTop="@dimen/margen_normal" />
+            <Button style="@style/BotonAzul" android:layout_width="match_parent" android:layout_height="@dimen/altura_boton" android:layout_marginTop="@dimen/margen_normal" android:text="@string/volver" android:onClick="volver" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

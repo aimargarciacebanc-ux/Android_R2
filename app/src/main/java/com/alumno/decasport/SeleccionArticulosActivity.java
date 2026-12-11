@@ -1,8 +1,8 @@
 /**
- * Pantalla de selección de artículos y cálculo del pedido: lee los productos de SQLite,
- * deja elegir cantidad por producto respetando el stock, y calcula el total en vivo.
- * Al confirmar, abre la pantalla de resumen final del pedido.
- * Autor: Hugo Rayo (Reto 2)
+ * Pantalla de selección de artículos y cálculo del pedido.
+ * Lee los productos de SQLite, permite elegir cantidades,
+ * seleccionar un partner y abrir el resumen del pedido.
+ * Autores: Hugo Rayo y Mikel Villa (Reto 2).
  */
 package com.alumno.decasport;
 
@@ -12,6 +12,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.text.SimpleDateFormat;
@@ -28,11 +29,11 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
     private TextView txtTotalPedido;
     private AppDatabase db;
 
-    // Productos que se ven ahora en la lista (igual que en CatalogoActivity)
     private List<Producto> productosMostrados = new ArrayList<>();
-    // codigo del producto -> cantidad elegida por el usuario
     private final Map<String, Integer> cantidades = new HashMap<>();
+
     private PedidoAdapter adapter;
+    private boolean guardando;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,67 +42,208 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
 
         listaSeleccion = findViewById(R.id.listaSeleccion);
         txtTotalPedido = findViewById(R.id.txtTotalPedido);
+
         db = AppDatabase.getDatabase(this);
 
-        findViewById(R.id.btnConfirmarPedido).setOnClickListener(v -> confirmarPedido());
+        findViewById(R.id.btnConfirmarPedido)
+                .setOnClickListener(v -> confirmarPedido());
 
         cargarProductos();
     }
 
-    // Trae todos los productos de SQLite (ya insertados por CatalogoActivity)
+    // Carga los productos almacenados en SQLite
     private void cargarProductos() {
         AppDatabase.databaseWriteExecutor.execute(() -> {
-            DatosPrueba.cargarProductosSiFaltan(db);
-            List<Producto> productos = db.productoDao().obtenerTodos();
+            try {
+                DatosPrueba.cargarProductosSiFaltan(db);
 
-            runOnUiThread(() -> {
-                productosMostrados = productos;
-                adapter = new PedidoAdapter(this, productos, cantidades, this::actualizarTotal);
-                listaSeleccion.setAdapter(adapter);
-                actualizarTotal();
-            });
+                List<Producto> productos =
+                        db.productoDao().obtenerTodos();
+
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+
+                    productosMostrados = productos;
+
+                    if (productos.isEmpty()) {
+                        Toast.makeText(this,
+                                R.string.sin_catalogo,
+                                Toast.LENGTH_LONG).show();
+                    }
+
+                    adapter = new PedidoAdapter(
+                            this,
+                            productos,
+                            cantidades,
+                            this::actualizarTotal
+                    );
+
+                    listaSeleccion.setAdapter(adapter);
+                    actualizarTotal();
+                });
+
+            } catch (Exception e) {
+                runOnUiThread(() ->
+                        Toast.makeText(this,
+                                R.string.error_leer_datos,
+                                Toast.LENGTH_LONG).show());
+            }
         });
     }
 
-    // Recorre los productos mostrados y suma precio * cantidad de cada uno
+    // Calcula el total del pedido
     private void actualizarTotal() {
         double total = 0;
+
         for (Producto p : productosMostrados) {
-            int cantidad = cantidades.getOrDefault(p.getCodigo(), 0);
-            total += cantidad * p.getPrecio();
+            int cantidad =
+                    cantidades.getOrDefault(p.getCodigo(), 0);
+
+            total += cantidad *
+                    (Math.round(p.getPrecio() * 100) / 100.0);
         }
-        txtTotalPedido.setText(String.format(Locale.getDefault(), "%.2f €", total));
+
+        txtTotalPedido.setText(
+                String.format(
+                        Locale.getDefault(),
+                        "%.2f €",
+                        total
+                )
+        );
     }
 
-    // Arma la lista de líneas del pedido (solo productos con cantidad > 0)
-    // y abre la pantalla de resumen final antes de confirmar
+    // Recoge los productos seleccionados
     private void confirmarPedido() {
+
+        if (guardando) return;
+
         ArrayList<LineaPedido> lineas = new ArrayList<>();
         double total = 0;
 
         for (Producto p : productosMostrados) {
-            int cantidad = cantidades.getOrDefault(p.getCodigo(), 0);
+
+            int cantidad =
+                    cantidades.getOrDefault(p.getCodigo(), 0);
+
             if (cantidad > 0) {
-                LineaPedido linea = new LineaPedido(p, cantidad);
+
+                LineaPedido linea =
+                        new LineaPedido(p, cantidad);
+
                 lineas.add(linea);
-                total += linea.getSubtotal();
+
+                total += cantidad *
+                        (Math.round(p.getPrecio() * 100) / 100.0);
             }
         }
 
         if (lineas.isEmpty()) {
-            Toast.makeText(this, R.string.sin_productos_seleccionados, Toast.LENGTH_SHORT).show();
+
+            Toast.makeText(this,
+                    R.string.sin_productos_seleccionados,
+                    Toast.LENGTH_SHORT).show();
+
             return;
         }
 
-        // Generamos nº de pedido y fecha para el resumen
-        String numeroPedido = "PED-" + new SimpleDateFormat("yyyyMMddHHmmss", Locale.getDefault()).format(new Date());
-        String fecha = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
+        elegirPartner(lineas, total);
+    }
 
-        Intent i = new Intent(this, ResumenPedidoActivity.class);
+    // Selecciona un partner almacenado en SQLite
+    private void elegirPartner(
+            ArrayList<LineaPedido> lineas,
+            double total) {
+
+        guardando = true;
+
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+
+            try {
+
+                List<Partner> partners =
+                        db.gestionDao().partners();
+
+                runOnUiThread(() -> {
+
+                    guardando = false;
+
+                    if (isFinishing() || isDestroyed()) return;
+
+                    if (partners.isEmpty()) {
+
+                        Toast.makeText(this,
+                                R.string.sin_partners,
+                                Toast.LENGTH_LONG).show();
+
+                        return;
+                    }
+
+                    String[] nombres =
+                            new String[partners.size()];
+
+                    for (int i = 0; i < nombres.length; i++) {
+                        nombres[i] = partners.get(i).toString();
+                    }
+
+                    new AlertDialog.Builder(this)
+                            .setTitle(R.string.seleccionar_partner)
+                            .setItems(nombres, (dialog, which) ->
+                                    mostrarResumen(
+                                            lineas,
+                                            total,
+                                            partners.get(which)
+                                    ))
+                            .setNegativeButton(
+                                    android.R.string.cancel,
+                                    null
+                            )
+                            .show();
+                });
+
+            } catch (Exception e) {
+
+                runOnUiThread(() -> {
+
+                    guardando = false;
+
+                    Toast.makeText(this,
+                            R.string.error_leer_datos,
+                            Toast.LENGTH_LONG).show();
+                });
+            }
+        });
+    }
+
+    // Abre la pantalla de resumen creada por Hugo
+    private void mostrarResumen(
+            ArrayList<LineaPedido> lineas,
+            double total,
+            Partner partner) {
+
+        String numeroPedido = "PED-" +
+                new SimpleDateFormat(
+                        "yyyyMMddHHmmss",
+                        Locale.getDefault()
+                ).format(new Date());
+
+        String fecha =
+                new SimpleDateFormat(
+                        "dd/MM/yyyy HH:mm",
+                        Locale.getDefault()
+                ).format(new Date());
+
+        Intent i = new Intent(
+                this,
+                ResumenPedidoActivity.class
+        );
+
         i.putExtra("numeroPedido", numeroPedido);
         i.putExtra("fecha", fecha);
         i.putExtra("total", total);
         i.putExtra("lineas", lineas);
+        i.putExtra("partnerId", (long) partner.id);
+        i.putExtra("partnerNombre", partner.toString());
+
         startActivity(i);
     }
 }

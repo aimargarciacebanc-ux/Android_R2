@@ -1,3 +1,4 @@
+
 <!-- Traducción al euskera: se usa si el móvil está en euskera -->
 <resources>
     <string name="app_name">KirolBat</string>
@@ -15,7 +16,7 @@
     <string name="error_credenciales">Erabiltzaile edo pasahitz okerra</string>
     <string name="usuario_no_existe">Sartutako erabiltzailea ez dago</string>
     <string name="error_login">Errore bat gertatu da saioa hastean</string>
-    <string name="ya_tienes_cuenta">Baduzu konturik? Hasi saioa</string>
+    <string name="ya_tienes_cuenta">Baduzu konturik?</string>
 
     <!-- Menú -->
     <string name="hola">Kaixo,</string>
@@ -26,6 +27,8 @@
     <string name="menu_facturas">Fakturak</string>
     <string name="menu_almacenes">Biltegiak</string>
     <string name="cerrar_sesion">Saioa itxi</string>
+    <string name="menu_exportar">Ordezkaritzara bidali</string>
+    <string name="menu_historial">Eguneko eskaerak</string>
 
     <!-- Coming soon -->
     <string name="coming_soon">Laster</string>
@@ -45,26 +48,31 @@
         <item>Bezero berriak gehitu</item>
         <item>Bezero bat bilatu</item>
     </string-array>
+
     <string-array name="lista_productos">
         <item>Produktuen katalogoa ikusi</item>
         <item>Stocka kontsultatu</item>
         <item>Produktu berriak gehitu</item>
     </string-array>
+
     <string-array name="lista_ventas">
         <item>Salmenta bat erregistratu</item>
         <item>Eskaerak ikusi</item>
         <item>Salmenten historia kontsultatu</item>
     </string-array>
+
     <string-array name="lista_albaranes">
         <item>Albaranak sortu</item>
         <item>Entrega-albaranak ikusi</item>
         <item>Albaranak inprimatu</item>
     </string-array>
+
     <string-array name="lista_facturas">
         <item>Fakturak sortu</item>
         <item>Igorritako fakturak ikusi</item>
         <item>Fakturak posta bidez bidali</item>
     </string-array>
+
     <string-array name="lista_almacenes">
         <item>Biltegiak ikusi</item>
         <item>Biltegi bakoitzeko stocka kontsultatu</item>
@@ -93,7 +101,7 @@
     <string name="confirmar_pedido">Eskaera berretsi</string>
     <string name="sin_stock">Ez dago stock gehiago</string>
     <string name="sin_productos_seleccionados">Hautatu gutxienez artikulu bat</string>
-    <string name="pedido_confirmado">Eskaera berretsia</string>
+    <string name="pedido_confirmado">Eskaera ondo gorde da</string>
     <string name="sumar_cantidad">Gehitu</string>
     <string name="restar_cantidad">Kendu</string>
     <string name="eliminar_linea">Lerroa ezabatu</string>
@@ -116,8 +124,29 @@
     <string name="mapa_empresa">Mapa ikusi</string>
     <string name="error_app_externa">Ez dago aplikaziorik erabilgarri</string>
 
+    <!-- Persistencia SQLite y gestión de pedidos -->
+    <string name="seleccionar_partner">Partnerra hautatu</string>
+    <string name="sin_partners">Sortu lehenik partner bat Bezeroak atalean.</string>
+    <string name="sin_catalogo">Ireki Produktuak eta stocka katalogoa kargatzeko.</string>
+    <string name="error_guardar_pedido">Ezin izan da eskaera gorde</string>
+    <string name="error_leer_datos">Ezin izan dira datuak irakurri</string>
+
+    <!-- Interfaz de usuario y navegación -->
+    <string name="menu_agenda">Agenda</string>
+    <string name="menu_partners">Bazkideak</string>
+    <string name="menu_pedidos">Eskaerak</string>
+    <string name="menu_enviar">Bidali</string>
+    <string name="gestion_comercial">Merkataritza kudeaketa</string>
+    <string name="otras_opciones">Beste aukerak</string>
+    <string name="agenda_titulo">Merkataritza agenda</string>
+    <string name="agenda_fecha">Hautatu data</string>
+    <string name="fecha_seleccionada">Hautatutako data: %1$s</string>
+    <string name="saludo_usuario">Kaixo, %1$s</string>
+
+    <!-- Conexión API y catálogo -->
     <string name="actualizando_catalogo">Katalogoa eguneratzen…</string>
     <string name="sin_conexion_api">Ez dago APIarekin konexiorik: gordetako kopia erakusten da</string>
     <string name="error_api">APIak ez du produkturik itzuli: gordetako kopia erakusten da</string>
     <string name="tipo_otros">Besteak</string>
+
 </resources>
