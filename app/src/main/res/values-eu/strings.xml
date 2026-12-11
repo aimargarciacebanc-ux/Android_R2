@@ -1,4 +1,3 @@
-
 <!-- Traducción al euskera: se usa si el móvil está en euskera -->
 <resources>
     <string name="app_name">KirolBat</string>
@@ -116,6 +115,13 @@
     <string name="partner_valor_prueba">Bezero generikoa</string>
     <string name="detalle_articulos">Artikuluen xehetasunak</string>
     <string name="importe_total">Guztizko zenbatekoa:</string>
+
+    <!-- Eskaeraren eta emailaren bidalketa automatikoa -->
+    <string name="selecciona_carpeta_una_vez">Aukeratu karpeta bat: ez da berriro eskatuko</string>
+    <string name="generando_envio">Eskaera sortzen bidaltzeko…</string>
+    <string name="error_exportacion">Ezin izan da eskaera sortu: %1$s</string>
+    <string name="asunto_pedido">%1$s eskaera berria</string>
+    <string name="enviar_pedido_email">Bidali eskaera emailez</string>
 
     <!-- Datos corporativos -->
     <string name="delegacion_empresa">Gipuzkoako ordezkaritza</string>

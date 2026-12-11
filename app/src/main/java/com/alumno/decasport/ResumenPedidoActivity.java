@@ -1,12 +1,10 @@
-/**
- * Pantalla final de resumen y confirmación del pedido.
- * Muestra los artículos, el partner y el importe total.
- * Guarda el pedido y sus detalles en SQLite.
- * Autores: Hugo Rayo y Mikel Villa (Reto 2).
- */
-
 package com.alumno.decasport;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -14,222 +12,128 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 
 public class ResumenPedidoActivity extends AppCompatActivity {
 
+    private static final String PREFS = "DecaSportPrefs";
+    private static final String CLAVE_CARPETA = "carpeta_exportacion";
+    private static final int PETICION_CARPETA = 300;
+
     private AppDatabase db;
-    private boolean guardando = false;
-    private boolean pedidoGuardado = false;
+    private String numeroPedido, fecha;
+    private double total;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_resumen_pedido);
 
         db = AppDatabase.getDatabase(this);
 
-        // Recogemos los datos del pedido
-        String numeroPedido =
-                getIntent().getStringExtra("numeroPedido");
-
-        String fecha =
-                getIntent().getStringExtra("fecha");
-
-        double total =
-                getIntent().getDoubleExtra("total", 0);
-
-        long partnerId =
-                getIntent().getLongExtra("partnerId", -1);
-
-        String partnerNombre =
-                getIntent().getStringExtra("partnerNombre");
-
+        numeroPedido = getIntent().getStringExtra("numeroPedido");
+        fecha = getIntent().getStringExtra("fecha");
+        total = getIntent().getDoubleExtra("total", 0);
         @SuppressWarnings("unchecked")
-        ArrayList<LineaPedido> lineas =
-                (ArrayList<LineaPedido>)
-                        getIntent().getSerializableExtra("lineas");
+        ArrayList<LineaPedido> lineas = (ArrayList<LineaPedido>) getIntent().getSerializableExtra("lineas");
 
-        // Elementos de la pantalla
-        TextView txtNumeroPedido =
-                findViewById(R.id.txtNumeroPedido);
+        TextView txtNumeroPedido = findViewById(R.id.txtNumeroPedido);
+        TextView txtFechaPedido = findViewById(R.id.txtFechaPedido);
+        TextView txtComercial = findViewById(R.id.txtComercial);
+        TextView txtPartner = findViewById(R.id.txtPartner);
+        TextView txtImporteTotal = findViewById(R.id.txtImporteTotal);
+        ListView listaResumen = findViewById(R.id.listaResumen);
 
-        TextView txtFechaPedido =
-                findViewById(R.id.txtFechaPedido);
-
-        TextView txtComercial =
-                findViewById(R.id.txtComercial);
-
-        TextView txtPartner =
-                findViewById(R.id.txtPartner);
-
-        TextView txtImporteTotal =
-                findViewById(R.id.txtImporteTotal);
-
-        ListView listaResumen =
-                findViewById(R.id.listaResumen);
-
-        // Mostramos los datos del pedido
-        txtNumeroPedido.setText(
-                getString(R.string.numero_pedido)
-                        + " " + numeroPedido);
-
-        txtFechaPedido.setText(
-                getString(R.string.fecha_pedido)
-                        + " " + fecha);
-
-        txtComercial.setText(
-                getString(R.string.comercial)
-                        + " "
-                        + getString(R.string.comercial_valor_prueba));
-
-        // Mostramos el partner seleccionado en SQLite
-        txtPartner.setText(
-                getString(R.string.partner)
-                        + " "
-                        + (partnerNombre != null
-                        ? partnerNombre
-                        : ""));
-
-        txtImporteTotal.setText(
-                String.format(
-                        Locale.getDefault(),
-                        "%.2f €",
-                        total));
+        txtNumeroPedido.setText(getString(R.string.numero_pedido) + " " + numeroPedido);
+        txtFechaPedido.setText(getString(R.string.fecha_pedido) + " " + fecha);
+        // Comercial y partner: texto de prueba fijo hasta que exista el módulo de Clientes
+        txtComercial.setText(getString(R.string.comercial) + " " + getString(R.string.comercial_valor_prueba));
+        txtPartner.setText(getString(R.string.partner) + " " + getString(R.string.partner_valor_prueba));
+        txtImporteTotal.setText(String.format(Locale.getDefault(), "%.2f €", total));
 
         if (lineas != null) {
-            listaResumen.setAdapter(
-                    new ResumenAdapter(this, lineas));
+            listaResumen.setAdapter(new ResumenAdapter(this, lineas));
         }
 
-        // Confirmación definitiva del pedido
-        findViewById(R.id.btnConfirmarDefinitivo)
-                .setOnClickListener(v ->
-                        guardarPedido(partnerId, lineas));
-
-        // Volver sin guardar el pedido
-        findViewById(R.id.btnVolverSeleccion)
-                .setOnClickListener(v -> {
-                    if (!guardando) {
-                        finish();
-                    }
-                });
+        findViewById(R.id.btnConfirmarDefinitivo).setOnClickListener(v -> confirmarYEnviar());
+        findViewById(R.id.btnVolverSeleccion).setOnClickListener(v -> finish());
     }
 
-    // Guarda el pedido y sus detalles en SQLite
-    private void guardarPedido(
-            long partnerId,
-            ArrayList<LineaPedido> lineas) {
+    // Punto de entrada al confirmar: si es la primera vez, pide la carpeta; si no, la reutiliza
+    private void confirmarYEnviar() {
+        SharedPreferences prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String carpetaGuardada = prefs.getString(CLAVE_CARPETA, null);
 
-        if (guardando || pedidoGuardado) return;
-
-        if (partnerId <= 0) {
-
-            Toast.makeText(
-                    this,
-                    R.string.sin_partners,
-                    Toast.LENGTH_LONG
-            ).show();
-
-            return;
+        if (carpetaGuardada == null) {
+            // Primera vez: se pide la carpeta una sola vez; luego queda guardada
+            Toast.makeText(this, R.string.selecciona_carpeta_una_vez, Toast.LENGTH_LONG).show();
+            startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PETICION_CARPETA);
+        } else {
+            exportarYEnviarEmail(Uri.parse(carpetaGuardada));
         }
+    }
 
-        if (lineas == null || lineas.isEmpty()) {
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == PETICION_CARPETA && resultCode == Activity.RESULT_OK && data != null && data.getData() != null) {
+            Uri carpeta = data.getData();
 
-            Toast.makeText(
-                    this,
-                    R.string.sin_productos_seleccionados,
-                    Toast.LENGTH_SHORT
-            ).show();
+            // Permiso permanente sobre la carpeta, para no tener que volver a pedirla nunca más
+            getContentResolver().takePersistableUriPermission(carpeta,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
 
-            return;
+            getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(CLAVE_CARPETA, carpeta.toString())
+                    .apply();
+
+            exportarYEnviarEmail(carpeta);
         }
+    }
 
-        guardando = true;
+    // Genera los JSON (reutilizando el exportador de Mikel) y, con el resultado, abre el email
+    private void exportarYEnviarEmail(Uri carpeta) {
+        Toast.makeText(this, R.string.generando_envio, Toast.LENGTH_SHORT).show();
 
-        findViewById(R.id.btnConfirmarDefinitivo)
-                .setEnabled(false);
-
-        findViewById(R.id.btnVolverSeleccion)
-                .setEnabled(false);
-
-        // Creamos el pedido
-        Pedido pedido = new Pedido();
-
-        pedido.partnerId = partnerId;
-        pedido.fecha = LocalDate.now().toString();
-
-        // Creamos los detalles del pedido
-        List<DetallePedido> detalles = new ArrayList<>();
-
-        for (LineaPedido linea : lineas) {
-
-            Producto producto = linea.getProducto();
-
-            DetallePedido detalle = new DetallePedido();
-
-            detalle.codigoProducto = producto.getCodigo();
-            detalle.nombreProducto = producto.getNombre();
-            detalle.cantidad = linea.getCantidad();
-
-            detalle.precioCentimos =
-                    Math.round(producto.getPrecio() * 100);
-
-            detalles.add(detalle);
-        }
-
-        // Ejecutamos el guardado en segundo plano
         AppDatabase.databaseWriteExecutor.execute(() -> {
-
             try {
-
-                long id = db.gestionDao()
-                        .guardarPedido(pedido, detalles);
-
-                runOnUiThread(() -> {
-
-                    guardando = false;
-                    pedidoGuardado = true;
-
-                    if (isFinishing() || isDestroyed()) return;
-
-                    Toast.makeText(
-                            this,
-                            getString(R.string.pedido_confirmado)
-                                    + " #" + id,
-                            Toast.LENGTH_LONG
-                    ).show();
-
-                    finish();
-
-                });
-
+                ResultadoExportacion resultado = ExportadorJSON.exportar(getApplicationContext(), db, carpeta);
+                runOnUiThread(() -> abrirEmailConAdjuntos(resultado));
             } catch (Exception e) {
-
-                runOnUiThread(() -> {
-
-                    guardando = false;
-
-                    if (isFinishing() || isDestroyed()) return;
-
-                    findViewById(R.id.btnConfirmarDefinitivo)
-                            .setEnabled(true);
-
-                    findViewById(R.id.btnVolverSeleccion)
-                            .setEnabled(true);
-
-                    Toast.makeText(
-                            this,
-                            getString(R.string.error_guardar_pedido)
-                                    + ": " + e.getMessage(),
-                            Toast.LENGTH_LONG
-                    ).show();
-                });
+                runOnUiThread(() -> Toast.makeText(this,
+                        getString(R.string.error_exportacion, e.getMessage()), Toast.LENGTH_LONG).show());
             }
         });
+    }
+
+    // Abre el cliente de email con destinatario, asunto, cuerpo estructurado y los 2 JSON adjuntos
+    private void abrirEmailConAdjuntos(ResultadoExportacion resultado) {
+        String cuerpo = getString(R.string.numero_pedido) + " " + numeroPedido + "\n"
+                + getString(R.string.fecha_pedido) + " " + fecha + "\n"
+                + getString(R.string.comercial) + " " + getString(R.string.comercial_valor_prueba) + "\n"
+                + getString(R.string.partner) + " " + getString(R.string.partner_valor_prueba) + "\n"
+                + getString(R.string.importe_total) + " " + String.format(Locale.getDefault(), "%.2f €", total);
+
+        ArrayList<Uri> adjuntos = new ArrayList<>();
+        if (resultado.archivoPartners != null) adjuntos.add(resultado.archivoPartners);
+        if (resultado.archivoPedidos != null) adjuntos.add(resultado.archivoPedidos);
+
+        Intent intentEmail = new Intent(Intent.ACTION_SEND_MULTIPLE);
+        intentEmail.setType("message/rfc822");
+        intentEmail.putExtra(Intent.EXTRA_EMAIL, new String[]{getString(R.string.email_empresa)});
+        intentEmail.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.asunto_pedido, numeroPedido));
+        intentEmail.putExtra(Intent.EXTRA_TEXT, cuerpo);
+        intentEmail.putParcelableArrayListExtra(Intent.EXTRA_STREAM, adjuntos);
+        intentEmail.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+        try {
+            startActivity(Intent.createChooser(intentEmail, getString(R.string.enviar_pedido_email)));
+            Toast.makeText(this, R.string.pedido_confirmado, Toast.LENGTH_LONG).show();
+            finish();
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.error_app_externa, Toast.LENGTH_SHORT).show();
+        }
     }
 }
