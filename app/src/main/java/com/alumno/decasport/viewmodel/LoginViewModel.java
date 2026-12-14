@@ -11,6 +11,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.alumno.decasport.AppDatabase;
+import com.alumno.decasport.DatosPrueba;
 import com.alumno.decasport.UsuarioDao;
 
 
@@ -96,6 +97,7 @@ public class LoginViewModel extends AndroidViewModel {
         }
 
         AppDatabase.databaseWriteExecutor.execute(() -> {
+            DatosPrueba.cargarAdminSiFalta(usuarioDao);
             String usrNrm = usr.toLowerCase();
             char[] psw = contrasena.toCharArray();
 

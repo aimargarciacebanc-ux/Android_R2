@@ -7,6 +7,7 @@ package com.alumno.decasport;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.alumno.decasport.seguridad.PasswordUtils;
 
 public class DatosPrueba {
 
@@ -18,6 +19,15 @@ public class DatosPrueba {
         }
     }
 
+    // Usuario de prueba con todos los permisos: admin / admin123.
+    // Si no existe, lo crea con la contraseña cifrada, igual que el registro.
+    // Hay que llamarlo dentro de AppDatabase.databaseWriteExecutor, nunca en la pantalla
+    public static void cargarAdminSiFalta(UsuarioDao dao) {
+        if (dao.buscarPorUsuario("admin") == null) {
+            String hash = PasswordUtils.generarHash("admin123".toCharArray());
+            dao.registrarUsuario(new Usuario("admin", hash, "admin"));
+        }
+    }
     // Productos del Reto 1
     private static List<Producto> productos() {
         List<Producto> lista = new ArrayList<>();
