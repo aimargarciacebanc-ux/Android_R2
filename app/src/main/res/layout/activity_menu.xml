@@ -45,10 +45,9 @@
             <Button
                 android:id="@+id/exportar_datos"
                 style="@style/BotonAzul"
-                android:tag="exportar"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/medida_52dp"
-                android:onClick="abrirGestion"
+                android:onClick="enviarADelegacion"
                 android:text="@string/menu_enviar" />
             <TextView android:id="@+id/titulo_otras" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/margen_pequeno" android:text="@string/otras_opciones" android:textColor="@color/texto_oscuro" android:textSize="@dimen/texto_normal" android:textStyle="bold" />
             <Button
