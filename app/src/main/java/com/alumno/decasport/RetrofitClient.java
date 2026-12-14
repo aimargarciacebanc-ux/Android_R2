@@ -12,8 +12,7 @@ public class RetrofitClient {
     // Dirección de la API. Tiene que acabar en "/".
     // - API de prueba en este ordenador, vista desde el emulador: http://10.0.2.2:2080/
     // - API real del grupo (red de clase):                       http://192.168.97.62:2080/
-    private static final String BASE_URL = "http://10.0.2.2:2080/";
-
+    private static final String BASE_URL = "http://192.168.97.62:2080/";
     private static Retrofit retrofit = null;
 
     public static ApiService getApiService() {
