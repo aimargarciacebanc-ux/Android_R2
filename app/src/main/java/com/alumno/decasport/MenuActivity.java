@@ -49,7 +49,9 @@ public class MenuActivity extends AppCompatActivity {
         startActivity(i);
     }
     public void abrirAgenda(View view) {
-        startActivity(new Intent(this, AgendaActivity.class));
+        Intent i = new Intent(this, AgendaActivity.class);
+        i.putExtra("usuario", getIntent().getStringExtra("usuario"));
+        startActivity(i);
     }
     public void abrirGestion(View view) {
         Intent i = new Intent(this, GestionActivity.class);
