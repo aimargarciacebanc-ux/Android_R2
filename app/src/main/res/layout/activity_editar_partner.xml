@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ficha de un partner para modificarlo o darlo de baja. Autor: Aimar (Reto 2) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_gris"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/BarraSuperior"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/medida_56dp"
+        android:text="@string/editar_partner" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/medida_0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/medida_16dp">
+
+            <!-- Aviso cuando el partner solo se puede consultar (oculto si se puede cambiar) -->
+            <TextView
+                android:id="@+id/txtAviso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/medida_12dp"
+                android:textColor="@color/azul_barra_oscuro"
+                android:textSize="@dimen/medida_16sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/gestion_nombre"
+                android:textColor="@color/texto_oscuro" />
+
+            <EditText
+                android:id="@+id/edtNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/gestion_nombre"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/medida_8dp"
+                android:text="@string/gestion_nif"
+                android:textColor="@color/texto_oscuro" />
+
+            <EditText
+                android:id="@+id/edtNif"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/gestion_nif"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/medida_8dp"
+                android:text="@string/gestion_direccion"
+                android:textColor="@color/texto_oscuro" />
+
+            <EditText
+                android:id="@+id/edtDireccion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/gestion_direccion"
+                android:importantForAutofill="no"
+                android:inputType="textPostalAddress"
+                android:maxLines="2" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/medida_8dp"
+                android:text="@string/gestion_telefono"
+                android:textColor="@color/texto_oscuro" />
+
+            <EditText
+                android:id="@+id/edtTelefono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/gestion_telefono"
+                android:importantForAutofill="no"
+                android:inputType="phone"
+                android:maxLines="1" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/medida_8dp"
+                android:text="@string/gestion_email"
+                android:textColor="@color/texto_oscuro" />
+
+            <EditText
+                android:id="@+id/edtEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/gestion_email"
+                android:importantForAutofill="no"
+                android:inputType="textEmailAddress"
+                android:maxLines="1" />
+
+            <Button
+                android:id="@+id/btnGuardar"
+                style="@style/BotonAzul"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/medida_52dp"
+                android:layout_marginTop="@dimen/medida_16dp"
+                android:text="@string/guardar_cambios" />
+
+            <Button
+                android:id="@+id/btnBaja"
+                style="@style/BotonAzul"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/medida_52dp"
+                android:layout_marginTop="@dimen/medida_8dp"
+                android:text="@string/dar_baja" />
+
+            <Button
+                android:id="@+id/btnVolver"
+                style="@style/BotonAzul"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/medida_52dp"
+                android:layout_marginTop="@dimen/medida_8dp"
+                android:text="@string/volver" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

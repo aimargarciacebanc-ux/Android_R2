@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lista de pedidos para consultarlos, modificarlos o darlos de baja. Autor: Aimar (Reto 2) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_gris"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/BarraSuperior"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/medida_56dp"
+        android:text="@string/pedidos" />
+
+    <!-- Número de pedidos (o aviso si no hay ninguno) -->
+    <TextView
+        android:id="@+id/txtTotal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/medida_12dp"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="@dimen/medida_16sp" />
+
+    <ListView
+        android:id="@+id/listaPedidos"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/medida_0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/btnVolver"
+        style="@style/BotonAzul"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/medida_52dp"
+        android:layout_margin="@dimen/medida_8dp"
+        android:text="@string/volver" />
+
+</LinearLayout>

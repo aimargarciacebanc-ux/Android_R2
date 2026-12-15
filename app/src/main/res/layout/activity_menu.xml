@@ -67,6 +67,13 @@
                 android:onClick="abrirGestion"
                 android:text="@string/menu_historial" />
             <Button
+                android:id="@+id/pedidos_guardados"
+                style="@style/BotonAzul"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/medida_52dp"
+                android:onClick="abrirPedidos"
+                android:text="@string/menu_modificar_pedidos" />
+            <Button
                 style="@style/Widget.AppCompat.Button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

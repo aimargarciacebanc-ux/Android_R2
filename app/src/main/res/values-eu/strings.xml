@@ -25,10 +25,39 @@
     <string name="cerrar_sesion">Saioa itxi</string>
     <string name="menu_exportar">Ordezkaritzara bidali</string>
     <string name="menu_historial">Eguneko eskaerak</string>
+    <string name="menu_modificar_pedidos">Eskaerak aldatu</string>
 
     <!-- Botones comunes -->
     <string name="volver">Itzuli</string>
     <string name="entrar">Sartu</string>
+    <string name="guardar_cambios">Aldaketak gorde</string>
+    <string name="dar_baja">Baja eman</string>
+
+    <!-- Modificar y dar de baja partners -->
+    <string name="editar_partner">Partnerraren fitxa</string>
+    <string name="partner_de_sede">Partner hau egoitzatik dator: kontsultatu bakarrik egin daiteke.</string>
+    <string name="partner_ya_enviado">Partner hau ordezkaritzara bidali da jada: kontsultatu bakarrik egin daiteke.</string>
+    <string name="partner_modificado">Partnerra aldatu da</string>
+    <string name="confirmar_baja_partner">%1$s baja eman?</string>
+    <string name="partner_con_datos">Ezin zaio baja eman: eskaerak edo bisitak ditu.</string>
+    <string name="partner_dado_baja">Partnerrari baja eman zaio</string>
+
+    <!-- Modificar y dar de baja pedidos -->
+    <string name="pedidos">Eskaerak</string>
+    <string name="sin_pedidos">Oraindik ez dago eskaerarik gordeta.</string>
+    <string name="total_pedidos_lista">%1$d eskaera. Sakatu bat ikusteko.</string>
+    <string name="fila_pedido">%1$d zk. · %2$s\n%3$s · %4$.2f €</string>
+    <string name="editar_pedido">%1$d zk. eskaera</string>
+    <string name="cabecera_pedido">Data: %1$s · Partner: %2$s</string>
+    <string name="pedido_ya_enviado">Eskaera hau ez da gaurkoa eta ordezkaritzara bidali da jada: kontsultatu bakarrik egin daiteke.</string>
+    <string name="pulsa_linea">Sakatu lerro bat kopurua aldatzeko (0k kentzen du).</string>
+    <string name="fila_linea">%1$s\n%2$d unitate · %3$.2f €</string>
+    <string name="linea_quitada">%1$s (kenduko da)</string>
+    <string name="cambiar_cantidad">Kopuru berria:</string>
+    <string name="pedido_sin_lineas">Eskaerak ezin du lerrorik gabe geratu. Nahi ez baduzu, eman baja.</string>
+    <string name="pedido_modificado">Eskaera aldatu da</string>
+    <string name="confirmar_baja_pedido">%1$d zk. eskaerari baja eman? Bere lerroak ere ezabatuko dira.</string>
+    <string name="pedido_dado_baja">Eskaerari baja eman zaio</string>
 
     <!-- Acerca de -->
     <string name="acerca_de">Honi buruz</string>

@@ -34,7 +34,13 @@ public class MenuActivity extends AppCompatActivity {
             findViewById(R.id.clientes).setVisibility(View.GONE);
             findViewById(R.id.exportar_datos).setVisibility(View.GONE);
             findViewById(R.id.historial_pedidos).setVisibility(View.GONE);
+            findViewById(R.id.pedidos_guardados).setVisibility(View.GONE);
         }
+    }
+
+    // Lista de todos los pedidos para modificarlos o darlos de baja
+    public void abrirPedidos(View view) {
+        startActivity(new Intent(this, PedidosActivity.class));
     }
 
     public void abrirAgenda(View view) {

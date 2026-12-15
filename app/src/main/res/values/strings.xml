@@ -24,10 +24,39 @@
     <string name="cerrar_sesion">Cerrar sesión</string>
     <string name="menu_exportar">Enviar a delegación</string>
     <string name="menu_historial">Pedidos del día</string>
+    <string name="menu_modificar_pedidos">Modificar pedidos</string>
 
     <!-- Botones comunes -->
     <string name="volver">Volver</string>
     <string name="entrar">Entrar</string>
+    <string name="guardar_cambios">Guardar cambios</string>
+    <string name="dar_baja">Dar de baja</string>
+
+    <!-- Modificar y dar de baja partners -->
+    <string name="editar_partner">Ficha del partner</string>
+    <string name="partner_de_sede">Este partner viene de la sede: solo se puede consultar.</string>
+    <string name="partner_ya_enviado">Este partner ya se ha enviado a la delegación: solo se puede consultar.</string>
+    <string name="partner_modificado">Partner modificado</string>
+    <string name="confirmar_baja_partner">¿Dar de baja a %1$s?</string>
+    <string name="partner_con_datos">No se puede dar de baja: tiene pedidos o visitas.</string>
+    <string name="partner_dado_baja">Partner dado de baja</string>
+
+    <!-- Modificar y dar de baja pedidos -->
+    <string name="pedidos">Pedidos</string>
+    <string name="sin_pedidos">Todavía no hay pedidos guardados.</string>
+    <string name="total_pedidos_lista">%1$d pedidos. Pulsa uno para verlo.</string>
+    <string name="fila_pedido">Nº %1$d · %2$s\n%3$s · %4$.2f €</string>
+    <string name="editar_pedido">Pedido nº %1$d</string>
+    <string name="cabecera_pedido">Fecha: %1$s · Partner: %2$s</string>
+    <string name="pedido_ya_enviado">Este pedido no es de hoy y ya se ha enviado a la delegación: solo se puede consultar.</string>
+    <string name="pulsa_linea">Pulsa una línea para cambiar la cantidad (0 la quita).</string>
+    <string name="fila_linea">%1$s\n%2$d uds · %3$.2f €</string>
+    <string name="linea_quitada">%1$s (se quitará)</string>
+    <string name="cambiar_cantidad">Nueva cantidad:</string>
+    <string name="pedido_sin_lineas">El pedido no puede quedarse sin líneas. Si no lo quieres, dalo de baja.</string>
+    <string name="pedido_modificado">Pedido modificado</string>
+    <string name="confirmar_baja_pedido">¿Dar de baja el pedido nº %1$d? Se borrarán también sus líneas.</string>
+    <string name="pedido_dado_baja">Pedido dado de baja</string>
 
     <!-- Acerca de -->
     <string name="acerca_de">Acerca de</string>

@@ -27,6 +27,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract UsuarioDao usuarioDao();
     public abstract GestionDao gestionDao();
     public abstract PartnerDao partnerDao();
+    // Modificar y dar de baja partners y pedidos
+    public abstract MantenimientoDao mantenimientoDao();
 
     // Conserva los productos y usuarios de la versión anterior.
     public static final Migration MIGRATION_3_4 = new Migration(3, 4) {
