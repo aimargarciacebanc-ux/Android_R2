@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="@dimen/medida_16dp"
-        android:background="#F0F0F0">
+        android:background="@color/gris_total">
 
         <TextView
             android:layout_width="@dimen/medida_0dp"

@@ -63,7 +63,7 @@
                 <Button
                     android:id="@+id/btnPendientes"
                     style="@style/BotonGestion"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/medida_0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margen_pequeno"
                     android:layout_weight="1"
@@ -72,7 +72,7 @@
                 <Button
                     android:id="@+id/btnExportarJson"
                     style="@style/BotonGestion"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/medida_0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/margen_pequeno"
                     android:layout_marginTop="@dimen/margen_pequeno"
