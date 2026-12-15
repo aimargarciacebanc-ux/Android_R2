@@ -154,4 +154,9 @@
     <string name="error_api">La API no ha devuelto productos: se muestra la copia guardada</string>
     <string name="tipo_otros">Otros</string>
 
+    <!-- Lista de partners y exportación -->
+    <string name="partners_titulo">Partners</string>
+    <string name="partners_nuevo">Nuevo partner</string>
+    <string name="partners_vacio">No hay partners todavía</string>
+    <string name="exportacion_resultado">%1$d partners y %2$d pedidos exportados.\nArchivos: partners_%3$s y pedidos_%3$s</string>
 </resources>
