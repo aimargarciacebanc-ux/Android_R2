@@ -1,9 +1,3 @@
-/**
- * Pantalla de selección de artículos y cálculo del pedido.
- * Lee los productos de SQLite, permite elegir cantidades,
- * seleccionar un partner y abrir el resumen del pedido.
- * Autores: Hugo Rayo y Mikel Villa (Reto 2).
- */
 package com.alumno.decasport;
 
 import android.content.Intent;
@@ -28,6 +22,7 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
     private ListView listaSeleccion;
     private TextView txtTotalPedido;
     private AppDatabase db;
+    private String comercial; // quién ha iniciado sesión
 
     private List<Producto> productosMostrados = new ArrayList<>();
     private final Map<String, Integer> cantidades = new HashMap<>();
@@ -44,6 +39,7 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
         txtTotalPedido = findViewById(R.id.txtTotalPedido);
 
         db = AppDatabase.getDatabase(this);
+        comercial = getIntent().getStringExtra("comercial");
 
         findViewById(R.id.btnConfirmarPedido)
                 .setOnClickListener(v -> confirmarPedido());
@@ -214,7 +210,7 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
         });
     }
 
-    // Abre la pantalla de resumen creada por Hugo
+    // Abre la pantalla de resumen
     private void mostrarResumen(
             ArrayList<LineaPedido> lineas,
             double total,
@@ -243,6 +239,7 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
         i.putExtra("lineas", lineas);
         i.putExtra("partnerId", (long) partner.id);
         i.putExtra("partnerNombre", partner.toString());
+        i.putExtra("comercial", comercial);
 
         startActivity(i);
     }
