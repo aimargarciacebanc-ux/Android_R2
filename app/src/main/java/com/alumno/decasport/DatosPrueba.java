@@ -1,6 +1,6 @@
 /**
- * Productos de prueba mientras no hay API. Los usa cualquier pantalla que lea
- * productos, para que existan aunque no se haya abierto antes el catálogo.
+ * Datos que pone la propia app: los productos de prueba (por si nunca ha llegado nada
+ * de la API), el usuario admin y el tipo y la foto que la API no manda.
  * Autor: Aimar (Reto 2)
  */
 package com.alumno.decasport;
@@ -28,6 +28,25 @@ public class DatosPrueba {
             dao.registrarUsuario(new Usuario("admin", hash, "admin"));
         }
     }
+
+    // La API manda los productos sin tipo ni foto: se los ponemos según su código (el id de la API).
+    // Si algún día la API los manda, se dejan los suyos
+    public static void completarDatosApi(Producto p) {
+        String tipo;
+        String imagen;
+        switch (p.getCodigo()) {
+            case "1": tipo = "Fútbol";  imagen = "fut_bal_001"; break;
+            case "2": tipo = "Pádel";   imagen = "pad_pal_001"; break;
+            case "3": tipo = "Running"; imagen = "run_zap_001"; break;
+            case "4": tipo = "Fitness"; imagen = "fit_esb_001"; break;
+            case "5": tipo = "Fitness"; imagen = "fit_man_001"; break;
+            case "6": tipo = "Fitness"; imagen = "fit_bic_001"; break;
+            default:  tipo = null;      imagen = null;
+        }
+        if (p.getTipo() == null) p.setTipo(tipo);
+        if (p.getImagen() == null) p.setImagen(imagen);
+    }
+
     // Productos del Reto 1
     private static List<Producto> productos() {
         List<Producto> lista = new ArrayList<>();
