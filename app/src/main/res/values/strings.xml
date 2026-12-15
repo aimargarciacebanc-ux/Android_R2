@@ -154,6 +154,8 @@
     <string name="agenda_proximas">Próximas visitas programadas</string>
     <string name="agenda_sin_visitas">No hay visitas</string>
     <string name="agenda_nueva">Nueva visita en la fecha seleccionada</string>
+    <string name="agenda_hora_label">Hora de la visita</string>
+    <string name="agenda_motivo_label">Motivo de la visita</string>
     <string name="agenda_elegir_hora">Elegir hora</string>
     <string name="agenda_hora_elegida">Hora: %1$s</string>
     <string name="agenda_motivo">Motivo de la visita</string>

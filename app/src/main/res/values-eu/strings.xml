@@ -155,4 +155,50 @@
     <string name="error_api">APIak ez du produkturik itzuli: gordetako kopia erakusten da</string>
     <string name="tipo_otros">Besteak</string>
 
+
+    <!-- Agenda, gestión y exportación -->
+    <string name="telefono_empresa">Telefonoa</string>
+    <string name="email_empresa">Posta elektronikoa</string>
+    <string name="direccion_empresa">Helbidea</string>
+    <string name="agenda_del_dia">Hautatutako eguneko bisitak</string>
+    <string name="agenda_proximas">Programatutako hurrengo bisitak</string>
+    <string name="agenda_sin_visitas">Ez dago bisitarik</string>
+    <string name="agenda_nueva">Bisita berria hautatutako egunean</string>
+    <string name="agenda_hora_label">Bisitaren ordua</string>
+    <string name="agenda_motivo_label">Bisitaren arrazoia</string>
+    <string name="agenda_elegir_hora">Ordua aukeratu</string>
+    <string name="agenda_hora_elegida">Ordua: %1$s</string>
+    <string name="agenda_motivo">Bisitaren arrazoia</string>
+    <string name="agenda_guardar">Bisita gorde</string>
+    <string name="agenda_guardada">Bisita gorde da</string>
+    <string name="agenda_fecha_pasada">Aukeratu gaur edo etorkizuneko data bat</string>
+    <string name="agenda_falta_hora">Aukeratu ordu bat</string>
+    <string name="agenda_falta_motivo">Idatzi arrazoia</string>
+    <string name="agenda_hora_ocupada">Ordu horretan jada bisita bat duzu</string>
+    <string name="agenda_error_guardar">Ezin izan da bisita gorde</string>
+    <string name="gestion_partners">Bezeroak / bazkideak</string>
+    <string name="gestion_historial">Eguneko eskaerak</string>
+    <string name="gestion_exportar">Ordezkaritzara bidali</string>
+    <string name="gestion_nombre">Izena / izen soziala</string>
+    <string name="gestion_nif">IFZ</string>
+    <string name="gestion_direccion">Helbidea</string>
+    <string name="gestion_telefono">Telefonoa</string>
+    <string name="gestion_email">Posta elektronikoa</string>
+    <string name="guardar_partner">Bazkidea gorde</string>
+    <string name="procesando">Prozesatzen...</string>
+    <string name="gestion_error">Errorea: %1$s</string>
+    <string name="gestion_validacion">Bete eremu guztiak baliozko posta elektroniko batekin.</string>
+    <string name="gestion_guardado">Bazkidea gorde da: %1$d</string>
+    <string name="gestion_total_partners">Gordetako bazkideak: %1$d</string>
+    <string name="gestion_error_lectura">Irakurketa errorea: %1$s</string>
+    <string name="gestion_consultar">Eguneko eskaerak kontsultatu</string>
+    <string name="gestion_total_pedidos">Gaurko eskaerak: %1$d</string>
+    <string name="gestion_linea_pedido">%1$d. eskaera | %2$d. bazkidea | %3$s</string>
+    <string name="gestion_instrucciones">Bi JSON sortzen ditu: zain dauden bazkide berriak eta eguneko eskaera guztiak xehetasunekin. Aukeratu helburuko karpeta bat.</string>
+    <string name="gestion_pendientes">Zain dauden datuak kontsultatu</string>
+    <string name="gestion_nuevos">Bazkide berriak: %1$d</string>
+    <string name="gestion_json">JSON esportatu</string>
+    <string name="gestion_sin_selector">Ez dago karpeta-hautatzailerik eskuragarri.</string>
+    <string name="cantidad_inicial">0</string>
+    <string name="importe_inicial">0,00 €</string>
 </resources>
