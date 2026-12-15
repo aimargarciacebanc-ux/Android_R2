@@ -55,7 +55,7 @@ public final class ExportadorJSON {
         } catch (Exception e) {
             borrar(context, a); borrar(context, b); throw e;
         }
-        String mensaje = partners.length() + " partners y " + pedidos.length() + " pedidos exportados.\nArchivos: partners_" + sufijo + " y pedidos_" + sufijo;
+        String mensaje = context.getString(R.string.exportacion_resultado, partners.length(), pedidos.length(), sufijo);
         return new ResultadoExportacion(mensaje, a, b);
     }
 

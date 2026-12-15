@@ -193,4 +193,10 @@
     <string name="gestion_sin_selector">Ez dago karpeta-hautatzailerik eskuragarri.</string>
     <string name="cantidad_inicial">0</string>
     <string name="importe_inicial">0,00 €</string>
+
+    <!-- Lista de partners y exportación -->
+    <string name="partners_titulo">Bazkideak</string>
+    <string name="partners_nuevo">Bazkide berria</string>
+    <string name="partners_vacio">Oraindik ez dago bazkiderik</string>
+    <string name="exportacion_resultado">%1$d bazkide eta %2$d eskaera esportatu dira.\nFitxategiak: partners_%3$s eta pedidos_%3$s</string>
 </resources>
