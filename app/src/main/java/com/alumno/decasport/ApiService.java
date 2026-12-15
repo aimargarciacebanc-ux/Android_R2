@@ -14,4 +14,7 @@ public interface ApiService {
     // Lista de artículos del catálogo
     @GET("productos")
     Call<List<Producto>> obtenerProductos();
+
+    @GET("clientes")
+    Call<List<PartnerDto>> getPartners();
 }

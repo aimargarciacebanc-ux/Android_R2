@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mismo aspecto que los botones que antes se creaban por código -->
+    <style name="BotonGestion" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/fondo_boton</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/altura_boton</item>
+    </style>
+</resources>
