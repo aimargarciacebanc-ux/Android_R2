@@ -1,3 +1,4 @@
+
 /**
  * Pantalla de selección de artículos y cálculo del pedido.
  * Lee los productos de SQLite, permite elegir cantidades,
@@ -47,7 +48,8 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
                         this, productos, vm.getCantidades(), vm::recalcularTotal)));
 
         vm.getTotal().observe(this, total ->
-                txtTotalPedido.setText(String.format(Locale.getDefault(), "%.2f €", total)));
+                txtTotalPedido.setText(String.format(
+                        Locale.getDefault(), "%.2f €", total)));
 
         vm.getMensaje().observe(this, res -> {
             if (res == null) return;
@@ -67,30 +69,52 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
     // Comprueba que hay algo seleccionado y pide los partners
     private void confirmarPedido() {
         if (vm.lineasSeleccionadas().isEmpty()) {
-            Toast.makeText(this, R.string.sin_productos_seleccionados, Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.sin_productos_seleccionados,
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
+
         vm.cargarPartnersParaElegir();
     }
 
     private void mostrarDialogoPartners(List<Partner> partners) {
         String[] nombres = new String[partners.size()];
-        for (int i = 0; i < nombres.length; i++) nombres[i] = partners.get(i).toString();
+
+        for (int i = 0; i < nombres.length; i++) {
+            nombres[i] = partners.get(i).toString();
+        }
 
         new AlertDialog.Builder(this)
                 .setTitle(R.string.seleccionar_partner)
                 .setItems(nombres, (dialog, which) ->
-                        mostrarResumen(vm.lineasSeleccionadas(), vm.totalPedido(), partners.get(which)))
+                        mostrarResumen(
+                                vm.lineasSeleccionadas(),
+                                vm.totalPedido(),
+                                partners.get(which)))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
     // Abre la pantalla de resumen creada por Hugo
-    private void mostrarResumen(ArrayList<LineaPedido> lineas, double total, Partner partner) {
+    private void mostrarResumen(
+            ArrayList<LineaPedido> lineas,
+            double total,
+            Partner partner) {
+
         String numeroPedido = "PED-" +
-                new SimpleDateFormat("yyyyMMddHHmmss", Locale.getDefault()).format(new Date());
+                new SimpleDateFormat(
+                        "yyyyMMddHHmmss",
+                        Locale.getDefault()
+                ).format(new Date());
+
         String fecha =
-                new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
+                new SimpleDateFormat(
+                        "dd/MM/yyyy HH:mm",
+                        Locale.getDefault()
+                ).format(new Date());
 
         Intent i = new Intent(this, ResumenPedidoActivity.class);
         i.putExtra("numeroPedido", numeroPedido);
@@ -98,7 +122,9 @@ public class SeleccionArticulosActivity extends AppCompatActivity {
         i.putExtra("total", total);
         i.putExtra("lineas", lineas);
         i.putExtra("partnerId", (long) partner.id);
+        i.putExtra("partnerNombre", partner.toString());
         i.putExtra("comercial", getIntent().getStringExtra("comercial"));
+
         startActivity(i);
     }
 }
