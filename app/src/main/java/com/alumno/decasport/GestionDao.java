@@ -14,6 +14,11 @@ public abstract class GestionDao {
     @Query("SELECT * FROM detalle_pedido WHERE pedidoId = :id ORDER BY id") public abstract List<DetallePedido> detalles(long id);
     @Query("UPDATE partners SET exportado = 1 WHERE id IN (:ids)") public abstract void marcarExportados(List<Long> ids);
     @Query("SELECT COUNT(*) FROM pedidos") public abstract int contarPedidos();
+    @Insert public abstract long insertarVisita(Visita visita);
+    @Query("SELECT v.fecha, v.hora, v.motivo, v.comercial, p.nombre AS partner FROM visitas v JOIN partners p ON p.id = v.partnerId WHERE v.comercial = :comercial AND v.fecha >= :desde ORDER BY v.fecha, v.hora")
+    public abstract List<VisitaConPartner> visitasDesde(String comercial, String desde);
+    @Query("SELECT COUNT(*) FROM visitas WHERE comercial = :comercial AND fecha = :fecha AND hora = :hora")
+    public abstract int visitasEnHorario(String comercial, String fecha, String hora);
     @Transaction public long guardarPedido(Pedido pedido, List<DetallePedido> detalles) {
         if (detalles.isEmpty()) throw new IllegalArgumentException("Pedido sin productos");
         long total = 0;

@@ -19,7 +19,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 // Base de datos SQLite de la app
-@Database(entities = {Producto.class, Usuario.class, Partner.class, Pedido.class, DetallePedido.class}, version = 5, exportSchema = false)
+@Database(entities = {Producto.class, Usuario.class, Partner.class, Pedido.class, DetallePedido.class, Visita.class}, version = 6, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     // Da acceso a las consultas de productos
@@ -49,6 +49,13 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    public static final Migration MIGRATION_5_6 = new Migration(5, 6) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS visitas (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, partnerId INTEGER NOT NULL, comercial TEXT, fecha TEXT, hora TEXT, motivo TEXT, FOREIGN KEY(partnerId) REFERENCES partners(id) ON UPDATE NO ACTION ON DELETE NO ACTION)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_visitas_partnerId ON visitas(partnerId)");
+        }
+    };
+
     private static volatile AppDatabase INSTANCE;
     private static final int NUMBER_OF_THREADS = 4;
 
@@ -63,7 +70,7 @@ public abstract class AppDatabase extends RoomDatabase {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                                     AppDatabase.class, "decasport.db")
-                            .addMigrations(MIGRATION_4_5)
+                            .addMigrations(MIGRATION_4_5, MIGRATION_5_6)
                             .build();
                 }
             }
