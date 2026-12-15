@@ -69,7 +69,8 @@ public class LoginActivity extends AppCompatActivity {
             viewModel.onNavigationHandled();
             if (navEvent instanceof NavEvent.IrAInicio) {
                 NavEvent.IrAInicio e = (NavEvent.IrAInicio) navEvent;
-                Intent i = new Intent(this, MenuActivity.class);
+                // Después del login va la pantalla de presentación, y desde ella se entra al menú
+                Intent i = new Intent(this, AcercaDeActivity.class);
                 i.putExtra("usuario", e.usr);
                 i.putExtra("rol", e.rol);
                 startActivity(i);

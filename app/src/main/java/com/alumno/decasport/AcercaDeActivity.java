@@ -5,17 +5,36 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-// Pantalla "Acerca de" (como en el ejercicio de crear nuevas actividades)
+// Pantalla de presentación de la empresa. Se usa de dos formas:
+// - Justo después del login: hace de bienvenida y su botón entra al menú.
+// - Desde el botón "Acerca de" del menú: su botón solo vuelve atrás.
 public class AcercaDeActivity extends AppCompatActivity {
+
+    // Usuario y rol que llegan del login (null si se abre desde el menú)
+    private String usuario;
+    private String rol;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.acercade);
+
+        usuario = getIntent().getStringExtra("usuario");
+        rol = getIntent().getStringExtra("rol");
+
+        // Si venimos del login, cambian el título y el texto del botón
+        if (usuario != null) {
+            TextView titulo = findViewById(R.id.txtTituloPresentacion);
+            titulo.setText(R.string.presentacion);
+            Button boton = findViewById(R.id.btnVolver);
+            boton.setText(R.string.entrar);
+        }
     }
 
     public void llamar(View view) {
@@ -52,8 +71,14 @@ public class AcercaDeActivity extends AppCompatActivity {
         }
     }
 
-    // Botón "Volver": cerramos esta pantalla y volvemos al menú
+    // Botón de abajo: si venimos del login entra al menú; si no, vuelve al menú que ya estaba abierto
     public void volver(View view) {
+        if (usuario != null) {
+            Intent i = new Intent(this, MenuActivity.class);
+            i.putExtra("usuario", usuario);
+            i.putExtra("rol", rol);
+            startActivity(i);
+        }
         finish();
     }
 }
