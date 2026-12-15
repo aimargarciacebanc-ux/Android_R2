@@ -1,12 +1,16 @@
 package com.alumno.decasport;
 
 import androidx.room.Entity;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "partners")
+@Entity(tableName = "partners",
+        indices = {@Index(value = "idRemoto", unique = true)})
 public class Partner {
     @PrimaryKey(autoGenerate = true) public long id;
-    public String nombre, nif, direccion, telefono, email, fechaAlta;
+    public Integer idRemoto;
+    public String nombre, nif, contacto, direccion, telefono, email, fechaAlta;
     public boolean exportado;
+
     @Override public String toString() { return nombre + " (" + nif + ")"; }
 }

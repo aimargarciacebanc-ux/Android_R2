@@ -1,6 +1,6 @@
 /**
- * Pantalla del catálogo: al abrirse pide los productos a la API REST y los guarda en SQLite.
- * Si no hay conexión, muestra la copia guardada (o los productos de prueba si no hay nada).
+ * Pantalla del catálogo: al abrirse enseña la copia guardada en SQLite (o los productos de prueba
+ * si no hay nada) y a la vez pide los productos a la API REST; si llegan, los guarda y refresca la lista.
  * Muestra los artículos con foto, filtrados por tipo, y abre su ficha al pulsarlos.
  * Autor: Aimar (Reto 2)
  */
@@ -56,11 +56,13 @@ public class CatalogoActivity extends AppCompatActivity {
             }
         });
 
+        // Primero se enseña lo guardado en SQLite (sin esperar a la red) y luego se actualiza desde la API
+        cargarTipos();
         actualizarDesdeApi();
     }
 
     // Pide los productos a la API sin bloquear la pantalla (enqueue).
-    // Si llegan, se guardan en SQLite; si falla, se usa la copia guardada
+    // Si llegan, se guardan en SQLite; si falla, se queda la copia guardada que ya se está viendo
     private void actualizarDesdeApi() {
         txtTotal.setText(R.string.actualizando_catalogo);
 
@@ -74,7 +76,6 @@ public class CatalogoActivity extends AppCompatActivity {
                     Toast.makeText(CatalogoActivity.this,
                             getString(R.string.error_api) + " (HTTP " + response.code() + ")",
                             Toast.LENGTH_LONG).show();
-                    cargarTipos();
                 }
             }
 
@@ -82,7 +83,6 @@ public class CatalogoActivity extends AppCompatActivity {
             public void onFailure(Call<List<Producto>> call, Throwable t) {
                 // No se ha podido llegar a la API (sin red, servidor apagado...)
                 Toast.makeText(CatalogoActivity.this, R.string.sin_conexion_api, Toast.LENGTH_LONG).show();
-                cargarTipos();
             }
         });
     }
@@ -91,8 +91,9 @@ public class CatalogoActivity extends AppCompatActivity {
     private void guardarProductos(List<Producto> productos) {
         AppDatabase.databaseWriteExecutor.execute(() -> {
             try {
-                // La API todavía no manda el tipo: los ponemos en "Otros"
+                // La API no manda tipo ni foto: los completamos. Si un producto no se conoce, va a "Otros"
                 for (Producto p : productos) {
+                    DatosPrueba.completarDatosApi(p);
                     if (p.getTipo() == null) {
                         p.setTipo(getString(R.string.tipo_otros));
                     }
