@@ -45,7 +45,13 @@ public class GestionActivity extends AppCompatActivity {
 
         boolean primeraVez = saved == null; // en rotaciones el ViewModel ya tiene los datos
         switch (modo) {
-            case "partners":  startActivity(new Intent(this, PartnersListActivity.class)); finish(); break;
+            case "partners":
+                // Se pasa el comercial para asociarlo a los partners que dé de alta
+                Intent lista = new Intent(this, PartnersListActivity.class);
+                lista.putExtra("usuario", getIntent().getStringExtra("usuario"));
+                startActivity(lista);
+                finish();
+                break;
             case "historial": pantallaHistorial(primeraVez); break;
             default:          pantallaExportar();            break;
         }

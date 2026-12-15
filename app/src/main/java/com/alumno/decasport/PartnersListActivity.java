@@ -34,8 +34,11 @@ public class PartnersListActivity extends AppCompatActivity {
             startActivity(i);
         });
 
-        findViewById(R.id.btnNuevoPartner).setOnClickListener(v ->
-                startActivity(new Intent(this, AltaPartnerActivity.class)));
+        findViewById(R.id.btnNuevoPartner).setOnClickListener(v -> {
+            Intent alta = new Intent(this, AltaPartnerActivity.class);
+            alta.putExtra("usuario", getIntent().getStringExtra("usuario"));
+            startActivity(alta);
+        });
 
         findViewById(R.id.btnVolver).setOnClickListener(v -> finish());
 

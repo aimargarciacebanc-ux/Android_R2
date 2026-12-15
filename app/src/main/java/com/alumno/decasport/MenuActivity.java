@@ -51,6 +51,7 @@ public class MenuActivity extends AppCompatActivity {
     public void abrirGestion(View view) {
         Intent i = new Intent(this, GestionActivity.class);
         i.putExtra("modo", (String) view.getTag());
+        i.putExtra("usuario", getIntent().getStringExtra("usuario"));
         startActivity(i);
     }
     public void abrirSeleccionArticulos(View view) {

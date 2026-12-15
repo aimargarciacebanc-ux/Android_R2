@@ -27,7 +27,7 @@ public final class ExportadorJSON {
             for (Partner p : dao.nuevosPartners()) {
                 partners.put(new JSONObject().put("id_partner", p.id).put("nombre", p.nombre)
                         .put("nif", p.nif).put("direccion", p.direccion).put("telefono", p.telefono)
-                        .put("email", p.email).put("fecha_alta", p.fechaAlta));
+                        .put("email", p.email).put("comercial", p.comercial).put("fecha_alta", p.fechaAlta));
                 ids.add(p.id);
             }
             for (Pedido p : dao.pedidosDelDia(fecha)) {
