@@ -12,5 +12,6 @@ public class Partner {
     public String nombre, nif, contacto, direccion, telefono, email, fechaAlta;
     public boolean exportado;
 
-    @Override public String toString() { return nombre + " (" + nif + ")"; }
+    // Los partners que vienen de la API no tienen NIF: entonces solo se ve el nombre
+    @Override public String toString() { return nif == null ? nombre : nombre + " (" + nif + ")"; }
 }

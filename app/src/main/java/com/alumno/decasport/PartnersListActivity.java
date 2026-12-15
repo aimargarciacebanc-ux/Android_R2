@@ -34,15 +34,7 @@ public class PartnersListActivity extends AppCompatActivity {
             startActivity(i);
         });
 
-        // Cambia AppDatabase.getInstance(...) por cómo obtienes tu base de datos
-        AppDatabase.getDatabase(this).partnerDao().observarTodos()
-                .observe(this, partners -> {
-                    adapter.submitList(partners);
-                    tvVacio.setVisibility(partners.isEmpty() ? View.VISIBLE : View.GONE);
-                });
-
         findViewById(R.id.btnNuevoPartner).setOnClickListener(v ->
-                // Cambia PartnerFormActivity por el nombre de tu Activity del formulario
                 startActivity(new Intent(this, AltaPartnerActivity.class)));
 
         findViewById(R.id.btnVolver).setOnClickListener(v -> finish());
@@ -57,10 +49,10 @@ public class PartnersListActivity extends AppCompatActivity {
         if (savedInstanceState == null) {     // evita repetir el aviso al girar la pantalla
             vm.getEstado().observe(this, estado -> {
                 if (estado == PartnerRepository.Estado.SIN_CONEXION) {
-                    Toast.makeText(this, "Sin conexión: se usa la copia local",
+                    Toast.makeText(this, R.string.partners_sin_conexion,
                             Toast.LENGTH_LONG).show();
                 } else if (estado == PartnerRepository.Estado.ERROR) {
-                    Toast.makeText(this, "Error al descargar los partners",
+                    Toast.makeText(this, R.string.partners_error_descarga,
                             Toast.LENGTH_LONG).show();
                 }
             });

@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -29,19 +30,25 @@ public class AltaPartnerActivity extends AppCompatActivity {
         TextView listado = findViewById(R.id.txtListadoPartners);
         Button volver = findViewById(R.id.btnVolver);
 
-        findViewById(R.id.btnGuardarPartner).setOnClickListener(v ->
-                vm.guardarPartner(valor(nombre), valor(nif), valor(direccion),
-                        valor(telefono), valor(email)));
+        findViewById(R.id.btnGuardarPartner).setOnClickListener(v -> {
+            boolean correcto = vm.guardarPartner(valor(nombre), valor(nif), valor(direccion),
+                    valor(telefono), valor(email));
+            if (!correcto) {
+                Toast.makeText(this, R.string.gestion_validacion, Toast.LENGTH_LONG).show();
+            }
+        });
 
         volver.setOnClickListener(v -> finish());
 
         vm.getListadoPartners().observe(this, listado::setText);
-        vm.getPartnerGuardado().observe(this, guardado -> {
-            if (guardado == null || !guardado) return;
+        // Al guardar: se vacía el formulario y se enseña el email de bienvenida simulado
+        vm.getPartnerGuardado().observe(this, partner -> {
+            if (partner == null) return;
+            vm.consumirPartnerGuardado();
             for (EditText e : new EditText[]{nombre, nif, direccion, telefono, email}) {
                 e.setText("");
             }
-            vm.consumirPartnerGuardado();
+            EmailSimulado.mostrar(this, partner, () -> { });
         });
     }
 

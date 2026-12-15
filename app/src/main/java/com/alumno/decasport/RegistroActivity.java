@@ -68,20 +68,20 @@ public class RegistroActivity extends AppCompatActivity {
         viewModel.getResultado().observe(this, resultado -> {
             switch (resultado) {
                 case EXITO:
-                    Toast.makeText(this, "Usuario registrado correctamente", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.registro_correcto, Toast.LENGTH_SHORT).show();
                     lanzarLogin();
                     break;
                 case CAMPOS_VACIOS:
-                    Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.error_campos_vacios, Toast.LENGTH_SHORT).show();
                     break;
                 case USUARIO_EXISTE:
-                    Toast.makeText(this, "Usuario ya existe", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.usuario_ya_existe, Toast.LENGTH_SHORT).show();
                     break;
                 case CONTRASENAS_DIFERENTES:
-                    Toast.makeText(this, "Contraseñas introducidas son diferentes", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.contrasenas_diferentes, Toast.LENGTH_SHORT).show();
                     break;
                 case ERROR:
-                    Toast.makeText(this, "Error al registrar usuario", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.error_registro, Toast.LENGTH_SHORT).show();
                     break;
             }
         });
