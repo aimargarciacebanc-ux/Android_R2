@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,19 +34,9 @@ public class MenuActivity extends AppCompatActivity {
             findViewById(R.id.clientes).setVisibility(View.GONE);
             findViewById(R.id.exportar_datos).setVisibility(View.GONE);
             findViewById(R.id.historial_pedidos).setVisibility(View.GONE);
-            findViewById(R.id.albaranes).setVisibility(View.GONE);
-            findViewById(R.id.facturas).setVisibility(View.GONE);
-            findViewById(R.id.almacenes).setVisibility(View.GONE);
         }
     }
 
-    public void abrirComingSoon(View view) {
-        Button boton = (Button) view;
-        Intent i = new Intent(this, ComingSoonActivity.class);
-        i.putExtra("titulo", boton.getText().toString());
-        i.putExtra("seccion", (String) boton.getTag());
-        startActivity(i);
-    }
     public void abrirAgenda(View view) {
         Intent i = new Intent(this, AgendaActivity.class);
         i.putExtra("usuario", getIntent().getStringExtra("usuario"));
