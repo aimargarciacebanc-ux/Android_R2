@@ -91,7 +91,7 @@
     <string name="codigo">Kodea:</string>
     <string name="tipo">Mota:</string>
     <string name="precio">Prezioa:</string>
-    <string name="existencias">Izakinak:</string>
+    <string name="existencias">Izakinak (astearen hasieran):</string>
     <string name="imagen_articulo">Artikuluaren irudia</string>
     <string name="articulo_no_encontrado">Ez da artikulua aurkitu</string>
 

@@ -62,3 +62,15 @@ nat_gaf_001.jpg
   Autor: Jpogi at  Wikipedia
   Licencia: Public domain
   Fuente: https://commons.wikimedia.org/wiki/File:Swimming_goggles.JPG
+
+pad_pal_001.jpg
+  Original: File:Raqueta de pádel.JPG
+  Autor: Jgomezcarroza
+  Licencia: Public domain
+  Fuente: https://commons.wikimedia.org/wiki/File:Raqueta_de_p%C3%A1del.JPG
+
+fit_bic_001.jpg
+  Original: File:Fahrrad-Ergometer 01 KMJ.jpg
+  Autor: KMJ
+  Licencia: CC BY-SA 3.0
+  Fuente: https://commons.wikimedia.org/wiki/File:Fahrrad-Ergometer_01_KMJ.jpg
