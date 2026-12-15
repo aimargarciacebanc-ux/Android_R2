@@ -19,16 +19,27 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 // Base de datos SQLite de la app
-@Database(entities = {Producto.class, Usuario.class, Partner.class, Pedido.class, DetallePedido.class}, version = 4, exportSchema = false)
+@Database(entities = {Producto.class, Usuario.class, Partner.class, Pedido.class, DetallePedido.class}, version = 5, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     // Da acceso a las consultas de productos
     public abstract ProductoDao productoDao();
     public abstract UsuarioDao usuarioDao();
     public abstract GestionDao gestionDao();
+    public abstract PartnerDao partnerDao();
 
     // Conserva los productos y usuarios de la versión anterior.
     public static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS partners (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, nombre TEXT, nif TEXT, direccion TEXT, telefono TEXT, email TEXT, fechaAlta TEXT, exportado INTEGER NOT NULL)");
+            db.execSQL("CREATE TABLE IF NOT EXISTS pedidos (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, partnerId INTEGER NOT NULL, fecha TEXT, totalCentimos INTEGER NOT NULL, FOREIGN KEY(partnerId) REFERENCES partners(id) ON UPDATE NO ACTION ON DELETE NO ACTION)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_pedidos_partnerId ON pedidos(partnerId)");
+            db.execSQL("CREATE TABLE IF NOT EXISTS detalle_pedido (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, pedidoId INTEGER NOT NULL, codigoProducto TEXT, nombreProducto TEXT, cantidad INTEGER NOT NULL, precioCentimos INTEGER NOT NULL, FOREIGN KEY(pedidoId) REFERENCES pedidos(id) ON UPDATE NO ACTION ON DELETE CASCADE)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_detalle_pedido_pedidoId ON detalle_pedido(pedidoId)");
+        }
+    };
+    // Conserva los productos y usuarios de la versión anterior.
+    public static final Migration MIGRATION_4_5 = new Migration(4, 5) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
             db.execSQL("CREATE TABLE IF NOT EXISTS partners (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, nombre TEXT, nif TEXT, direccion TEXT, telefono TEXT, email TEXT, fechaAlta TEXT, exportado INTEGER NOT NULL)");
             db.execSQL("CREATE TABLE IF NOT EXISTS pedidos (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, partnerId INTEGER NOT NULL, fecha TEXT, totalCentimos INTEGER NOT NULL, FOREIGN KEY(partnerId) REFERENCES partners(id) ON UPDATE NO ACTION ON DELETE NO ACTION)");
@@ -52,7 +63,7 @@ public abstract class AppDatabase extends RoomDatabase {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                                     AppDatabase.class, "decasport.db")
-                            .addMigrations(MIGRATION_3_4)
+                            .addMigrations(MIGRATION_4_5)
                             .build();
                 }
             }
