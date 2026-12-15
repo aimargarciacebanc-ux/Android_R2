@@ -59,6 +59,15 @@
             android:inputType="textEmailAddress"
             android:maxLines="1" />
 
+        <!-- Comercial que da de alta el partner (el que ha iniciado sesión) -->
+        <TextView
+            android:id="@+id/txtComercial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margen_pequeno"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="@dimen/medida_16sp" />
+
         <Button
             android:id="@+id/btnGuardarPartner"
             style="@style/BotonGestion"

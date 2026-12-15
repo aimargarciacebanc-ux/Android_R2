@@ -6,6 +6,16 @@
     android:padding="@dimen/medida_12dp"
     android:gravity="center_vertical">
 
+    <!-- Foto del artículo, igual que en el catálogo -->
+    <ImageView
+        android:id="@+id/imgProducto"
+        android:layout_width="@dimen/medida_48dp"
+        android:layout_height="@dimen/medida_48dp"
+        android:layout_marginEnd="@dimen/medida_12dp"
+        android:contentDescription="@string/imagen_articulo"
+        android:scaleType="centerCrop"
+        android:src="@android:drawable/ic_menu_gallery" />
+
     <LinearLayout
         android:layout_width="@dimen/medida_0dp"
         android:layout_weight="1"

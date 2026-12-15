@@ -19,7 +19,9 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".AgendaActivity" android:exported="false" />
+        <!-- stateHidden: el teclado no se abre solo y no tapa el calendario -->
+        <activity android:name=".AgendaActivity" android:exported="false"
+            android:windowSoftInputMode="stateHidden" />
         <activity android:name=".MenuActivity" android:exported="false"/>
         <activity android:name=".RegistroActivity" android:exported="false"/>
         <activity android:name=".AcercaDeActivity" android:exported="false" />

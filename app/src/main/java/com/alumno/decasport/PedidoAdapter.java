@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -47,6 +48,7 @@ public class PedidoAdapter extends ArrayAdapter<Producto> {
         if (convertView == null) {
             convertView = inflater.inflate(R.layout.item_pedido, parent, false);
             holder = new ViewHolder();
+            holder.imgProducto = convertView.findViewById(R.id.imgProducto);
             holder.txtNombre = convertView.findViewById(R.id.txtNombre);
             holder.txtPrecio = convertView.findViewById(R.id.txtPrecio);
             holder.txtCantidad = convertView.findViewById(R.id.txtCantidad);
@@ -59,6 +61,14 @@ public class PedidoAdapter extends ArrayAdapter<Producto> {
 
         Producto producto = getItem(position);
         if (producto == null) return convertView;
+
+        // Foto: se busca en res/drawable por su nombre, como en el catálogo
+        int idImagen = 0;
+        if (producto.getImagen() != null) {
+            idImagen = getContext().getResources().getIdentifier(
+                    producto.getImagen(), "drawable", getContext().getPackageName());
+        }
+        holder.imgProducto.setImageResource(idImagen != 0 ? idImagen : android.R.drawable.ic_menu_gallery);
 
         holder.txtNombre.setText(producto.getNombre());
         holder.txtPrecio.setText(String.format(Locale.getDefault(), "%.2f €", producto.getPrecio()));
@@ -93,6 +103,7 @@ public class PedidoAdapter extends ArrayAdapter<Producto> {
 
     // Evita hacer findViewById repetido en cada scroll de la lista
     static class ViewHolder {
+        ImageView imgProducto;
         TextView txtNombre, txtPrecio, txtCantidad;
         ImageButton btnMas, btnMenos;
     }

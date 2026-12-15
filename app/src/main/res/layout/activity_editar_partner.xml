@@ -113,6 +113,16 @@
                 android:inputType="textEmailAddress"
                 android:maxLines="1" />
 
+            <!-- Comercial que lo dio de alta (oculto en los partners de la sede) -->
+            <TextView
+                android:id="@+id/txtComercial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/medida_8dp"
+                android:textColor="@color/texto_oscuro"
+                android:textSize="@dimen/medida_16sp"
+                android:visibility="gone" />
+
             <Button
                 android:id="@+id/btnGuardar"
                 style="@style/BotonAzul"

@@ -26,7 +26,7 @@ public class EditarPartnerActivity extends AppCompatActivity {
     private Partner partner;
 
     private EditText edtNombre, edtNif, edtDireccion, edtTelefono, edtEmail;
-    private TextView txtAviso;
+    private TextView txtAviso, txtComercial;
     private Button btnGuardar, btnBaja;
 
     @Override
@@ -42,6 +42,7 @@ public class EditarPartnerActivity extends AppCompatActivity {
         edtTelefono = findViewById(R.id.edtTelefono);
         edtEmail = findViewById(R.id.edtEmail);
         txtAviso = findViewById(R.id.txtAviso);
+        txtComercial = findViewById(R.id.txtComercial);
         btnGuardar = findViewById(R.id.btnGuardar);
         btnBaja = findViewById(R.id.btnBaja);
 
@@ -65,6 +66,10 @@ public class EditarPartnerActivity extends AppCompatActivity {
                     return;
                 }
                 partner = p;
+                if (p.comercial != null) {
+                    txtComercial.setText(getString(R.string.comercial) + " " + p.comercial);
+                    txtComercial.setVisibility(View.VISIBLE);
+                }
                 if (rellenarCampos) {
                     edtNombre.setText(p.nombre);
                     edtNif.setText(p.nif);

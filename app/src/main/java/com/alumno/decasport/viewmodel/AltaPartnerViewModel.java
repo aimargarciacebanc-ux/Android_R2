@@ -42,7 +42,7 @@ public class AltaPartnerViewModel extends AndroidViewModel {
 
     // Devuelve false si falta algún dato o el email no es válido (la Activity avisa)
     public boolean guardarPartner(String nombre, String nif, String direccion,
-                                  String telefono, String email) {
+                                  String telefono, String email, String comercial) {
         if (nombre.isEmpty() || nif.isEmpty() || direccion.isEmpty() || telefono.isEmpty()
                 || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             return false;
@@ -55,6 +55,7 @@ public class AltaPartnerViewModel extends AndroidViewModel {
             p.direccion = direccion;
             p.telefono = telefono;
             p.email = email;
+            p.comercial = comercial;
             p.fechaAlta = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
             p.exportado = false;
             partnerDao.insertar(p);
