@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <application android:usesCleartextTraffic="true"
         android:allowBackup="true"
@@ -17,11 +19,19 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".MenuActivity" android:exported="false" />
-        <activity android:name=".ComingSoonActivity" android:exported="false" />
+        <activity android:name=".AgendaActivity" android:exported="false" />
+        <activity android:name=".MenuActivity" android:exported="false"/>
+        <activity android:name=".RegistroActivity" android:exported="false"/>
         <activity android:name=".AcercaDeActivity" android:exported="false" />
         <activity android:name=".CatalogoActivity" android:exported="false" />
-
+        <activity android:name=".FichaArticuloActivity" android:exported="false" />
+        <activity android:name=".SeleccionArticulosActivity" android:exported="false" />
+        <activity android:name=".GestionActivity" android:exported="false" />
+        <activity android:name=".ResumenPedidoActivity" android:exported="false" />
+        <activity android:name=".AltaPartnerActivity" android:exported="false" />
+        <activity android:name=".PartnersListActivity" android:exported="false" />
+        <activity android:name=".EditarPartnerActivity" android:exported="false" />
+        <activity android:name=".PedidosActivity" android:exported="false" />
+        <activity android:name=".EditarPedidoActivity" android:exported="false" />
     </application>
-
 </manifest>

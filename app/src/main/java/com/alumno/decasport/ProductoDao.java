@@ -31,4 +31,18 @@ public interface ProductoDao {
     // Vacía la tabla
     @Query("DELETE FROM productos")
     void borrarTodo();
+
+
+    // Lista de tipos sin repetir (Running, Montaña...), en orden alfabético
+    @Query("SELECT DISTINCT tipo FROM productos ORDER BY tipo")
+    List<String> obtenerTipos();
+
+    // Artículos de un tipo, ordenados por nombre
+    @Query("SELECT * FROM productos WHERE tipo = :tipo ORDER BY nombre")
+    List<Producto> obtenerPorTipo(String tipo);
+
+    // Un artículo por su código (para la ficha)
+    @Query("SELECT * FROM productos WHERE codigo = :codigo LIMIT 1")
+    Producto obtenerPorCodigo(String codigo);
+
 }

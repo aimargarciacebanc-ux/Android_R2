@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Detalle de un pedido para modificarlo o darlo de baja. Autor: Aimar (Reto 2) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_gris"
+    android:orientation="vertical">
+
+    <!-- "Pedido nº X" (se pone desde Java) -->
+    <TextView
+        android:id="@+id/txtTitulo"
+        style="@style/BarraSuperior"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/medida_56dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/medida_0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="@dimen/medida_12dp">
+
+        <!-- Fecha y partner -->
+        <TextView
+            android:id="@+id/txtCabecera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="@dimen/medida_16sp" />
+
+        <!-- Aviso cuando el pedido solo se puede consultar (oculto si se puede cambiar) -->
+        <TextView
+            android:id="@+id/txtAviso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/medida_8dp"
+            android:textColor="@color/azul_barra_oscuro"
+            android:textSize="@dimen/medida_16sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtAyuda"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/medida_8dp"
+            android:text="@string/pulsa_linea"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="@dimen/medida_14sp" />
+
+        <ListView
+            android:id="@+id/listaLineas"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/medida_0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/txtTotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="@dimen/medida_18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Botones en una fila para que quepan también en horizontal -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/medida_8dp">
+
+        <Button
+            android:id="@+id/btnGuardar"
+            style="@style/BotonAzul"
+            android:layout_width="@dimen/medida_0dp"
+            android:layout_height="@dimen/medida_52dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/medida_4dp"
+            android:text="@string/guardar_cambios" />
+
+        <Button
+            android:id="@+id/btnBaja"
+            style="@style/BotonAzul"
+            android:layout_width="@dimen/medida_0dp"
+            android:layout_height="@dimen/medida_52dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/medida_4dp"
+            android:text="@string/dar_baja" />
+
+        <Button
+            android:id="@+id/btnVolver"
+            style="@style/BotonAzul"
+            android:layout_width="@dimen/medida_0dp"
+            android:layout_height="@dimen/medida_52dp"
+            android:layout_weight="1"
+            android:text="@string/volver" />
+    </LinearLayout>
+
+</LinearLayout>
