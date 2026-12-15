@@ -15,6 +15,10 @@
     <string name="error_credenciales">Usuario o contraseña incorrectos</string>
     <string name="error_login">Ha habido un error al iniciar sesión</string>
     <string name="ya_tienes_cuenta">¿Ya tienes cuenta?</string>
+    <string name="registro_correcto">Usuario registrado correctamente</string>
+    <string name="usuario_ya_existe">El usuario ya existe</string>
+    <string name="contrasenas_diferentes">Las contraseñas no coinciden</string>
+    <string name="error_registro">Error al registrar el usuario</string>
 
     <!-- Menú -->
     <string name="hola">Hola,</string>
@@ -167,6 +171,12 @@
     <string name="gestion_consultar">Consultar pedidos del día</string>
     <string name="gestion_total_pedidos">Pedidos de hoy: %1$d</string>
     <string name="gestion_linea_pedido">Pedido %1$d | Partner %2$d | %3$s</string>
+    <string name="partners_sin_conexion">Sin conexión: se usa la copia local</string>
+    <string name="partners_error_descarga">Error al descargar los partners</string>
+    <string name="email_simulado_titulo">Email enviado (simulado)</string>
+    <string name="email_alta_asunto">Alta de partner en DecaSport</string>
+    <string name="email_alta_cuerpo">Hola %1$s,\n\nHemos registrado tu alta como partner.\nNIF: %2$s\nDirección: %3$s\nTeléfono: %4$s\n\nGracias por confiar en nosotros.</string>
+    <string name="email_para_asunto">Para: %1$s\nAsunto: %2$s\n\n%3$s</string>
 
     <!-- Exportación de datos -->
     <string name="gestion_instrucciones">Genera dos JSON: nuevos partners pendientes y todos los pedidos del día con sus detalles. Selecciona una carpeta de destino.</string>

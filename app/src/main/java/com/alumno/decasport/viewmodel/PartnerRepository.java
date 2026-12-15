@@ -47,7 +47,6 @@ public class PartnerRepository {
                 return;
             }
             try {
-                // Cambia getApiService() por el método real de tu RetrofitClient
                 Response<List<PartnerDto>> r =
                         RetrofitClient.getApiService().getPartners().execute();
                 if (r.isSuccessful() && r.body() != null) {

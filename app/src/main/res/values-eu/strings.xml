@@ -16,6 +16,10 @@
     <string name="usuario_no_existe">Sartutako erabiltzailea ez dago</string>
     <string name="error_login">Errore bat gertatu da saioa hastean</string>
     <string name="ya_tienes_cuenta">Baduzu konturik?</string>
+    <string name="registro_correcto">Erabiltzailea ondo erregistratu da</string>
+    <string name="usuario_ya_existe">Erabiltzailea badago jada</string>
+    <string name="contrasenas_diferentes">Pasahitzak ez datoz bat</string>
+    <string name="error_registro">Errorea erabiltzailea erregistratzean</string>
 
     <!-- Menú -->
     <string name="hola">Kaixo,</string>
@@ -176,6 +180,12 @@
     <string name="gestion_consultar">Eguneko eskaerak kontsultatu</string>
     <string name="gestion_total_pedidos">Gaurko eskaerak: %1$d</string>
     <string name="gestion_linea_pedido">%1$d. eskaera | %2$d. bazkidea | %3$s</string>
+    <string name="partners_sin_conexion">Konexiorik ez: kopia lokala erabiltzen da</string>
+    <string name="partners_error_descarga">Errorea bazkideak deskargatzean</string>
+    <string name="email_simulado_titulo">Emaila bidali da (simulatua)</string>
+    <string name="email_alta_asunto">Bazkide alta DecaSport-en</string>
+    <string name="email_alta_cuerpo">Kaixo %1$s,\n\nZure bazkide alta erregistratu dugu.\nIFZ: %2$s\nHelbidea: %3$s\nTelefonoa: %4$s\n\nEskerrik asko gugan konfiantza izateagatik.</string>
+    <string name="email_para_asunto">Nori: %1$s\nGaia: %2$s\n\n%3$s</string>
     <string name="gestion_instrucciones">Bi JSON sortzen ditu: zain dauden bazkide berriak eta eguneko eskaera guztiak xehetasunekin. Aukeratu helburuko karpeta bat.</string>
     <string name="gestion_pendientes">Zain dauden datuak kontsultatu</string>
     <string name="gestion_nuevos">Bazkide berriak: %1$d</string>

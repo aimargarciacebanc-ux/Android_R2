@@ -6,22 +6,19 @@ import androidx.appcompat.app.AlertDialog;
 
 public class EmailSimulado {
 
+    // Muestra el email de bienvenida que se mandaría al nuevo partner (no se envía de verdad)
     public static void mostrar(Activity activity, Partner p, Runnable alCerrar) {
-        String asunto = "Alta de partner en DecaSport";
-        String cuerpo = "Hola " + p.nombre + ",\n\n"
-                + "Hemos registrado tu alta como partner.\n"
-                + "NIF: " + p.nif + "\n"
-                + "Dirección: " + p.direccion + "\n"
-                + "Teléfono: " + p.telefono + "\n\n"
-                + "Gracias por confiar en nosotros.";
+        String asunto = activity.getString(R.string.email_alta_asunto);
+        String cuerpo = activity.getString(R.string.email_alta_cuerpo,
+                p.nombre, p.nif, p.direccion, p.telefono);
 
         Log.d("EMAIL_SIMULADO", "Para: " + p.email + " | Asunto: " + asunto + "\n" + cuerpo);
 
         new AlertDialog.Builder(activity)
-                .setTitle("Email enviado (simulado)")
-                .setMessage("Para: " + p.email + "\nAsunto: " + asunto + "\n\n" + cuerpo)
+                .setTitle(R.string.email_simulado_titulo)
+                .setMessage(activity.getString(R.string.email_para_asunto, p.email, asunto, cuerpo))
                 .setCancelable(false)
-                .setPositiveButton("Aceptar", (d, w) -> alCerrar.run())
+                .setPositiveButton(android.R.string.ok, (d, w) -> alCerrar.run())
                 .show();
     }
 }
