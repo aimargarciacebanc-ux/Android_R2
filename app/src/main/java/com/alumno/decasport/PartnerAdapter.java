@@ -11,6 +11,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 public class PartnerAdapter extends ListAdapter<Partner, PartnerAdapter.VH> {
 
+    // Lo que pasa al pulsar un partner (abrir su ficha). Lo pone la Activity
+    public interface OnPartnerPulsado { void alPulsar(Partner partner); }
+    private OnPartnerPulsado alPulsar;
+
+    public void setOnPartnerPulsado(OnPartnerPulsado listener) {
+        this.alPulsar = listener;
+    }
+
     public PartnerAdapter() {
         super(new DiffUtil.ItemCallback<Partner>() {
             @Override public boolean areItemsTheSame(@NonNull Partner a, @NonNull Partner b) {
@@ -37,6 +45,9 @@ public class PartnerAdapter extends ListAdapter<Partner, PartnerAdapter.VH> {
         Partner p = getItem(position);
         h.tvNombre.setText(p.nombre);
         h.tvDetalle.setText(p.telefono + " · " + p.email + "\n" + p.direccion);
+        h.itemView.setOnClickListener(v -> {
+            if (alPulsar != null) alPulsar.alPulsar(p);
+        });
     }
 
     static class VH extends RecyclerView.ViewHolder {

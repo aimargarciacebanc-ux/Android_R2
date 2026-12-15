@@ -30,5 +30,8 @@
         <activity android:name=".ResumenPedidoActivity" android:exported="false" />
         <activity android:name=".AltaPartnerActivity" android:exported="false" />
         <activity android:name=".PartnersListActivity" android:exported="false" />
+        <activity android:name=".EditarPartnerActivity" android:exported="false" />
+        <activity android:name=".PedidosActivity" android:exported="false" />
+        <activity android:name=".EditarPedidoActivity" android:exported="false" />
     </application>
 </manifest>

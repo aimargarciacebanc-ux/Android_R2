@@ -27,6 +27,13 @@ public class PartnersListActivity extends AppCompatActivity {
         rv.setLayoutManager(new LinearLayoutManager(this));
         rv.setAdapter(adapter);
 
+        // Al pulsar un partner se abre su ficha para modificarlo o darlo de baja
+        adapter.setOnPartnerPulsado(p -> {
+            Intent i = new Intent(this, EditarPartnerActivity.class);
+            i.putExtra("partnerId", p.id);
+            startActivity(i);
+        });
+
         // Cambia AppDatabase.getInstance(...) por cómo obtienes tu base de datos
         AppDatabase.getDatabase(this).partnerDao().observarTodos()
                 .observe(this, partners -> {
