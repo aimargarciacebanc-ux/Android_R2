@@ -51,6 +51,14 @@ public abstract class AppDatabase extends RoomDatabase {
 
     public static final Migration MIGRATION_5_6 = new Migration(5, 6) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            // La v5 de develop pudo crear partners sin estas columnas (según el móvil): se añaden solo si faltan
+            java.util.Set<String> cols = new java.util.HashSet<>();
+            try (android.database.Cursor c = db.query("PRAGMA table_info(partners)")) {
+                while (c.moveToNext()) cols.add(c.getString(c.getColumnIndexOrThrow("name")));
+            }
+            if (!cols.contains("idRemoto")) db.execSQL("ALTER TABLE partners ADD COLUMN idRemoto INTEGER");
+            if (!cols.contains("contacto")) db.execSQL("ALTER TABLE partners ADD COLUMN contacto TEXT");
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_partners_idRemoto ON partners(idRemoto)");
             db.execSQL("CREATE TABLE IF NOT EXISTS visitas (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, partnerId INTEGER NOT NULL, comercial TEXT, fecha TEXT, hora TEXT, motivo TEXT, FOREIGN KEY(partnerId) REFERENCES partners(id) ON UPDATE NO ACTION ON DELETE NO ACTION)");
             db.execSQL("CREATE INDEX IF NOT EXISTS index_visitas_partnerId ON visitas(partnerId)");
         }
