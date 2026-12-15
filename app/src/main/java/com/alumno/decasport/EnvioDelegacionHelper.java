@@ -1,3 +1,10 @@
+/**
+ * Lógica común para enviar el pedido/exportación por email: guarda la carpeta
+ * elegida por el usuario (solo se pide una vez) y arma el Intent de email con
+ * los JSON adjuntos. La usan tanto ResumenPedidoActivity (al confirmar un pedido)
+ * como el botón "Enviar a delegación" del menú (envío manual).
+ * Autor: Hugo Rayo (Reto 2)
+ */
 package com.alumno.decasport;
 
 import android.app.Activity;
@@ -35,6 +42,7 @@ public final class EnvioDelegacionHelper {
         activity.startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PETICION_CARPETA);
     }
 
+    // Construye y lanza el Intent de email con los 2 JSON adjuntos
     public static void enviarEmailConAdjuntos(Activity activity, ResultadoExportacion resultado,
                                               String destinatario, String asunto, String cuerpo) {
         ArrayList<Uri> adjuntos = new ArrayList<>();
